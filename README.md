@@ -2,7 +2,7 @@
 
 An AI-powered university Learning Management System (LMS) that connects course management, lecture organization, AI-assisted learning, assessment and grading, student performance analytics and smart attendance.
 
-> Graduation project, Computer Science and Information Technology, [University name], [Academic year].
+> Graduation project, Computer Science and Information Technology, Helwan National University, 2026/2027.
 > **Status: proposal and early setup. Features listed below are planned, not yet implemented.**
 
 ## Project Overview
