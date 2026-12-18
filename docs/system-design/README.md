@@ -1,7 +1,7 @@
 # EduPilot AI — System Design
 
-> **Status:** approved with Claude's audit fixes applied (18 Dec 2026),
-> pending Mohamed's final review before GitHub push. Built on the approved ERD
+> **Status:** approved (18 Dec 2026) — Claude's audit fixes applied and
+> final approval confirmed. Built on the approved ERD
 > (73 entities, 191 relationships) and Development Versions v0.1–v1.0.
 > Simple on purpose: one web app, one backend, one database, heavy work in
 > the background. Anyone on the team should understand the whole system from
