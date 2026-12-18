@@ -1,8 +1,11 @@
-# EduPilot AI — Entity-Relationship Diagrams (BRD v1.2)
+# EduPilot AI — Entity-Relationship Diagrams (BRD v1.2 + Development Versions v0.1–v1.0)
 
 Conceptual database design for EduPilot AI, derived from the Business Requirements
-Document v1.2 (16 December 2026, Refined Draft). The model contains **52 entities**
-and **132 relationships**, split into five module diagrams plus a Chen-notation overview.
+Document v1.2 (16 December 2026, Refined Draft) **and** the team's Development
+Versions plan v0.1–v1.0 (18 December 2026). The model contains **71 entities**
+and **184 relationships**, split into eight module diagrams plus a Chen-notation overview.
+The design covers the whole project; implementation is phased — each version's
+tables are created by migration when that version starts, not as empty tables now.
 It incorporates the fixes from an independent audit of the previous 39-entity version
 (question-version approval, drawn attempt questions, topics and quiz composition,
 platform roles and support access grants, enforceable tenant keys, attendance
@@ -18,9 +21,10 @@ stage; that check's logical-stage notes (conversation-owner membership rule,
 named mechanisms for the remaining rules, remaining allowed values, circular
 FK handling, and three scope-map rewordings) are incorporated below.
 
-> **Status:** approved conceptual design for the logical-model stage (independent
-> final check, 18 December 2026), with that check's logical-stage notes
-> incorporated; pending team review. This is not yet the logical
+> **Status:** core approved as conceptual design for the logical-model stage
+> (independent final check, 18 December 2026); expanded the same day to cover
+> Development Versions v0.1–v1.0 in full (faculties/subjects, coding sandbox,
+> team formation, indoor navigation), pending team review of the expansion. This is not yet the logical
 > model, DDL, or database migrations. Attribute lists show the identifier
 > (underlined) and the principal attributes; types, constraints and indexes are
 > defined in the logical-model stage. Allowed values and uniqueness rules that
@@ -30,12 +34,15 @@ FK handling, and three scope-map rewordings) are incorporated below.
 
 | Page | Diagram | Shows |
 |---|---|---|
-| 1 | [Identity & Academic Structure](erd-crow-1-identity.png) | Global identity separated from university membership, roles and course permissions; account security (tokens, sessions), platform roles, support access grants, university settings; departments, academic periods, courses, instructors, enrollments. |
+| 1 | [Identity & Academic Structure](erd-crow-1-identity.png) | Global identity separated from university membership, roles and course permissions; account security (tokens, sessions), platform roles, support access grants, university settings; faculties, departments, subjects, academic periods, courses, instructors, enrollments. |
 | 2 | [Materials & Ingestion](erd-crow-2-materials.png) | Folders, materials and versions with an explicit version lifecycle, tags, processing jobs with embedding provenance, and document chunks tied to the indexed processing run. |
 | 3 | [AI Tutor — Global & University](erd-crow-3-ai-tutor.png) | Conversations and messages for both services, chunk citations with excerpt snapshots, external sources, instructor escalation and AI usage/cost logging. |
 | 4 | [Quiz Generation & Assessment](erd-crow-4-quiz.png) | Question bank with per-version approval, topics, quiz composition rules and generation sources, the exact questions drawn per attempt, attempts and answers with AI-suggested and final grading. |
 | 5 | [Timetable, Attendance & Operations](erd-crow-5-operations.png) | Buildings, classrooms, lectures, attendance records and corrections, notifications with university policy, audit logs, data-import batches and per-record import errors. |
-| 6 | [Core Overview (Chen notation)](erd-chen-overview.png) | The core entities and selected relationships in Chen notation. |
+| 6 | [Coding Assessment & Sandbox](erd-crow-6-coding.png) | Coding questions in the bank, sandbox limits, test cases (sample/hidden), submissions and per-test results (v0.7). |
+| 7 | [Team Formation](erd-crow-7-team-formation.png) | Project opportunities, student team profiles with GPA consent, skills, teams, members and applications (v0.8). |
+| 8 | [Indoor Navigation](erd-crow-8-indoor-navigation.png) | Floors, indoor maps, locations and the navigation graph for Dijkstra/A* routing (v0.9). |
+| 9 | [Core Overview (Chen notation)](erd-chen-overview.png) | The core entities and selected relationships in Chen notation. |
 
 ### Identity & Academic Structure
 
@@ -56,6 +63,18 @@ FK handling, and three scope-map rewordings) are incorporated below.
 ### Timetable, Attendance & Operations
 
 ![Timetable, Attendance & Operations](erd-crow-5-operations.png)
+
+### Coding Assessment & Sandbox
+
+![Coding Assessment & Sandbox](erd-crow-6-coding.png)
+
+### Team Formation
+
+![Team Formation](erd-crow-7-team-formation.png)
+
+### Indoor Navigation
+
+![Indoor Navigation](erd-crow-8-indoor-navigation.png)
 
 ### Core Overview (Chen notation)
 
@@ -84,7 +103,7 @@ and explicit waypoints, so they can be rerouted by dragging.
 - Teal header = the key entity on that page.
 - Grey `(REF)` box = an entity defined on another module page. Only its key
   relationships are drawn; remaining links are the foreign-key attributes inside
-  the boxes. Of the 132 relationships, 79 are drawn as lines and 53 are
+  the boxes. Of the 184 relationships, 105 are drawn as lines and 79 are
   represented by their FK attribute only (marked *(FK only, not drawn)* in the
   list below) — mostly actor links such as `created_by` / `approved_by` and the
   denormalised tenant keys, which would otherwise cross every page. Every FK
@@ -96,7 +115,7 @@ and explicit waypoints, so they can be rerouted by dragging.
   `university_memberships` and “split into” aggregates `material_versions`.
 
 
-## Entities by module (52)
+## Entities by module (71)
 
 
 ### Identity
@@ -114,9 +133,11 @@ and explicit waypoints, so they can be rerouted by dragging.
 
 ### Academic
 
-- **departments** (BRD 6.2): `id PK`, `university_id FK`, `name`, `code`, `status`
+- **faculties** (v0.3): `id PK`, `university_id FK`, `name`, `code`, `status`
+- **departments** (BRD 6.2, v0.3): `id PK`, `university_id FK`, `faculty_id FK`, `name`, `code`, `status`
+- **subjects** (v0.3): `id PK`, `university_id FK`, `department_id FK`, `code`, `title`, `description`, `status`
 - **academic_periods** (BRD 6.2): `id PK`, `university_id FK`, `name`, `starts_on`, `ends_on`, `status`
-- **courses** (BRD 6.2): `id PK`, `university_id FK`, `department_id FK`, `academic_period_id FK (optional)`, `code`, `title`, `status`
+- **courses** (BRD 6.2): `id PK`, `university_id FK`, `department_id FK`, `subject_id FK`, `academic_period_id FK (optional)`, `code`, `title`, `status`
 - **course_instructors** (BRD 6.2): `course_id PK/FK`, `membership_id PK/FK`, `university_id FK`, `teaching_role`, `assigned_at`
 - **enrollments** (BRD 6.2): `id PK`, `university_id FK`, `course_id FK`, `membership_id FK`, `enrollment_status`, `enrolled_at`
 
@@ -170,10 +191,36 @@ and explicit waypoints, so they can be rerouted by dragging.
 - **import_errors** (BRD 6.12): `id PK`, `batch_id FK`, `row_no`, `field`, `error_type`, `message`
 
 
-## Relationships and cardinalities (132)
+### Coding Assessment (v0.7)
+
+- **coding_problem_details** (v0.7): `id PK`, `question_version_id FK`, `allowed_languages`, `starter_code`, `time_limit_ms`, `cpu_limit_ms`, `memory_limit_mb`, `sandbox_profile`, `created_at`
+- **coding_test_cases** (v0.7): `id PK`, `coding_problem_id FK`, `input_data`, `expected_output`, `visibility`, `points`, `position`
+- **code_submissions** (v0.7): `id PK`, `university_id FK`, `course_id FK`, `attempt_answer_id FK`, `attempt_question_id FK`, `question_version_id FK`, `language`, `source_code`, `status`, `score`, `runtime_ms`, `memory_kb`, `sandbox_verdict`, `submitted_at`, `finished_at`
+- **submission_test_results** (v0.7): `id PK`, `code_submission_id FK`, `coding_test_case_id FK`, `status`, `points_awarded`, `runtime_ms`, `memory_kb`, `output_excerpt`, `error_excerpt`
+
+### Team Formation (v0.8)
+
+- **project_opportunities** (v0.8): `id PK`, `university_id FK`, `course_id FK`, `created_by FK→university_memberships`, `title`, `description`, `required_team_size`, `application_deadline`, `status`, `created_at`
+- **student_team_profiles** (v0.8): `id PK`, `university_id FK`, `membership_id FK`, `open_to_join`, `gpa`, `share_gpa_consent`, `gpa_consent_at`, `interests`, `profile_visibility`, `updated_at`
+- **skills** (v0.8): `id PK`, `university_id FK`, `name`, `normalized_name`, `category`
+- **student_skills** (v0.8): `profile_id PK/FK`, `skill_id PK/FK`, `proficiency_level`
+- **opportunity_required_skills** (v0.8): `opportunity_id PK/FK`, `skill_id PK/FK`, `required_level`
+- **teams** (v0.8): `id PK`, `university_id FK`, `opportunity_id FK`, `leader_membership_id FK`, `name`, `status`, `open_for_joiners`, `created_at`
+- **team_members** (v0.8): `id PK`, `opportunity_id FK`, `team_id FK`, `membership_id FK`, `team_role`, `status`, `joined_at`, `left_at`
+- **team_applications** (v0.8): `id PK`, `opportunity_id FK`, `team_id FK`, `applicant_membership_id FK`, `status`, `message`, `decided_by FK→university_memberships (optional)`, `decided_at`, `created_at`
+
+### Indoor Navigation (v0.9)
+
+- **floors** (v0.9): `id PK`, `university_id FK`, `building_id FK`, `level_number`, `name`, `status`
+- **indoor_maps** (v0.9): `id PK`, `university_id FK`, `floor_id FK`, `file_storage_key`, `image_width_px`, `image_height_px`, `scale_m_per_px`, `status`, `version_no`
+- **locations** (v0.9): `id PK`, `university_id FK`, `building_id FK`, `floor_id FK (optional)`, `classroom_id FK (optional)`, `faculty_id FK (optional)`, `department_id FK (optional)`, `location_type`, `name`, `map_x`, `map_y`, `status`
+- **nav_nodes** (v0.9): `id PK`, `university_id FK`, `indoor_map_id FK`, `floor_id FK`, `location_id FK (optional)`, `x`, `y`, `node_type`
+- **nav_edges** (v0.9): `id PK`, `university_id FK`, `indoor_map_id FK`, `from_node_id FK`, `to_node_id FK`, `distance_m`, `weight`, `is_bidirectional`, `is_accessible`, `edge_type`
+
+## Relationships and cardinalities (184)
 
 
-79 drawn as lines; 53 represented by their FK attribute only, marked *(FK only, not drawn)*.
+105 drawn as lines; 79 represented by their FK attribute only, marked *(FK only, not drawn)*.
 
 - `users` (1) — has — (0..N) `university_memberships` (`user_id`)
 - `universities` (1) — has members — (0..N) `university_memberships` (`university_id`)
@@ -190,7 +237,12 @@ and explicit waypoints, so they can be rerouted by dragging.
 - `users` (1) — staff access via — (0..N) `support_access_grants` (`staff_user_id`)
 - `university_memberships` (1) — approves — (0..N) `support_access_grants` (`approved_by`) *(FK only, not drawn)*
 - `universities` (1) — configured by — (0..1) `university_settings` (`university_id`)
+- `universities` (1) — contains — (0..N) `faculties` (`university_id`)
+- `faculties` (1) — contains — (0..N) `departments` (`faculty_id`)
 - `universities` (1) — contains — (0..N) `departments` (`university_id`)
+- `departments` (1) — offers subjects — (0..N) `subjects` (`department_id`)
+- `universities` (1) — scopes — (0..N) `subjects` (`university_id`) *(FK only, not drawn)*
+- `subjects` (1) — offered as — (0..N) `courses` (`subject_id`)
 - `universities` (1) — defines — (0..N) `academic_periods` (`university_id`)
 - `universities` (1) — scopes — (0..N) `courses` (`university_id`) *(FK only, not drawn)*
 - `departments` (1) — offers — (0..N) `courses` (`department_id`)
@@ -308,6 +360,54 @@ and explicit waypoints, so they can be rerouted by dragging.
 - `university_memberships` (1) — uploads — (0..N) `import_batches` (`uploaded_by`)
 - `import_batches` (1) — reported errors — (0..N) `import_errors` (`batch_id`)
 
+- `question_versions` (1) — detailed by — (0..1) `coding_problem_details` (`question_version_id`)
+- `coding_problem_details` (1) — tested by — (0..N) `coding_test_cases` (`coding_problem_id`)
+- `universities` (1) — scopes — (0..N) `code_submissions` (`university_id`) *(FK only, not drawn)*
+- `courses` (1) — scopes — (0..N) `code_submissions` (`course_id`) *(FK only, not drawn)*
+- `attempt_answers` (1) — submitted as — (0..N) `code_submissions` (`attempt_answer_id`)
+- `attempt_questions` (1) — submitted for — (0..N) `code_submissions` (`attempt_question_id`) *(FK only, not drawn)*
+- `question_versions` (1) — solved in — (0..N) `code_submissions` (`question_version_id`) *(FK only, not drawn)*
+- `code_submissions` (1) — scored by — (0..N) `submission_test_results` (`code_submission_id`)
+- `coding_test_cases` (1) — run in — (0..N) `submission_test_results` (`coding_test_case_id`)
+- `universities` (1) — scopes — (0..N) `project_opportunities` (`university_id`) *(FK only, not drawn)*
+- `courses` (1) — hosts projects — (0..N) `project_opportunities` (`course_id`) *(FK only, not drawn)*
+- `university_memberships` (1) — creates — (0..N) `project_opportunities` (`created_by`) *(FK only, not drawn)*
+- `universities` (1) — scopes — (0..N) `student_team_profiles` (`university_id`) *(FK only, not drawn)*
+- `university_memberships` (1) — profiles — (0..1) `student_team_profiles` (`membership_id`)
+- `universities` (1) — scopes — (0..N) `skills` (`university_id`) *(FK only, not drawn)*
+- `student_team_profiles` (1) — has skills — (0..N) `student_skills` (`profile_id`)
+- `skills` (1) — held in — (0..N) `student_skills` (`skill_id`)
+- `project_opportunities` (1) — requires — (0..N) `opportunity_required_skills` (`opportunity_id`)
+- `skills` (1) — required in — (0..N) `opportunity_required_skills` (`skill_id`)
+- `universities` (1) — scopes — (0..N) `teams` (`university_id`) *(FK only, not drawn)*
+- `project_opportunities` (1) — formed for — (0..N) `teams` (`opportunity_id`)
+- `university_memberships` (1) — leads — (0..N) `teams` (`leader_membership_id`) *(FK only, not drawn)*
+- `project_opportunities` (1) — memberships in — (0..N) `team_members` (`opportunity_id`) *(FK only, not drawn)*
+- `teams` (1) — has members — (0..N) `team_members` (`team_id`)
+- `university_memberships` (1) — member via — (0..N) `team_members` (`membership_id`) *(FK only, not drawn)*
+- `project_opportunities` (1) — applications for — (0..N) `team_applications` (`opportunity_id`) *(FK only, not drawn)*
+- `teams` (1) — receives — (0..N) `team_applications` (`team_id`)
+- `university_memberships` (1) — applies via — (0..N) `team_applications` (`applicant_membership_id`) *(FK only, not drawn)*
+- `university_memberships` (0..1) — decides — (0..N) `team_applications` (`decided_by`) *(FK only, not drawn)*
+- `universities` (1) — scopes — (0..N) `floors` (`university_id`) *(FK only, not drawn)*
+- `buildings` (1) — has floors — (0..N) `floors` (`building_id`)
+- `universities` (1) — scopes — (0..N) `indoor_maps` (`university_id`) *(FK only, not drawn)*
+- `floors` (1) — mapped by — (0..N) `indoor_maps` (`floor_id`)
+- `universities` (1) — scopes — (0..N) `locations` (`university_id`) *(FK only, not drawn)*
+- `buildings` (1) — contains locations — (0..N) `locations` (`building_id`) *(FK only, not drawn)*
+- `floors` (0..1) — contains — (0..N) `locations` (`floor_id`)
+- `classrooms` (0..1) — located as — (0..1) `locations` (`classroom_id`)
+- `faculties` (0..1) — located at — (0..N) `locations` (`faculty_id`) *(FK only, not drawn)*
+- `departments` (0..1) — located at — (0..N) `locations` (`department_id`) *(FK only, not drawn)*
+- `universities` (1) — scopes — (0..N) `nav_nodes` (`university_id`) *(FK only, not drawn)*
+- `indoor_maps` (1) — graphed by — (0..N) `nav_nodes` (`indoor_map_id`)
+- `floors` (1) — nodes on — (0..N) `nav_nodes` (`floor_id`) *(FK only, not drawn)*
+- `locations` (0..1) — anchored at — (0..N) `nav_nodes` (`location_id`)
+- `universities` (1) — scopes — (0..N) `nav_edges` (`university_id`) *(FK only, not drawn)*
+- `indoor_maps` (1) — edges on — (0..N) `nav_edges` (`indoor_map_id`)
+- `nav_nodes` (1) — from — (0..N) `nav_edges` (`from_node_id`)
+- `nav_nodes` (1) — to — (0..N) `nav_edges` (`to_node_id`)
+
 ## Allowed values (to enforce as CHECK constraints / enums in the logical stage)
 
 - `users.account_status`: invited, active, suspended, deactivated. Provisioning
@@ -329,7 +429,7 @@ and explicit waypoints, so they can be rerouted by dragging.
   `source_label`: course_grounded, general_knowledge, mixed, not_applicable.
   A mixed answer is labelled `mixed` at message level; span-level labels are a
   logical-stage refinement.
-- `question_versions.question_type`: mcq, true_false, short_answer.
+- `question_versions.question_type`: mcq, true_false, short_answer, coding (v0.7; a coding version must have a `coding_problem_details` row and at least one test case before approval).
   `difficulty`: easy, medium, hard. `approval_status`: draft, approved, rejected, superseded.
 - `quizzes.status`: draft, published, closed. `quizzes.difficulty` (the
   generation request only): easy, medium, hard, mixed. `randomization_mode`: none,
@@ -367,7 +467,7 @@ and explicit waypoints, so they can be rerouted by dragging.
 - `tutor_messages.confidence_level`: high, medium, low.
 - `quiz_sources` must carry at least one of `material_version_id`, `topic_id`
   (CHECK rule in the logical stage).
-- `processing_jobs.stage`: extraction, chunking, embedding, indexing
+- `processing_jobs.stage`: extraction, ocr, chunking, embedding, indexing
   (the pipeline stage a queued/running/failed job is in or failed at).
 - `import_batches.import_type`: memberships, enrollments, courses,
   timetable (extensible catalogue; a new import kind adds a value, not a
@@ -386,6 +486,34 @@ and explicit waypoints, so they can be rerouted by dragging.
 - `ai_usage_logs.feature`: tutor_answer, deep_research, resource_discovery,
   study_guide, quiz_generation, short_answer_grading, material_embedding
   (extensible catalogue, one value per AI call site).
+
+- `faculties.status` / `subjects.status`: active, archived.
+- `coding_test_cases.visibility`: sample, hidden (hidden input/expected output
+  are never returned to students). `code_submissions.status`: queued, running,
+  completed, failed. `sandbox_verdict`: accepted, wrong_answer, time_limit,
+  memory_limit, runtime_error, compile_error, sandbox_error.
+  `submission_test_results.status`: passed, failed, error, skipped.
+  `coding_problem_details.sandbox_profile`: standard, strict (both isolated:
+  no network, no filesystem beyond a scratch directory; limits enforced per
+  submission from `time_limit_ms` / `cpu_limit_ms` / `memory_limit_mb`).
+- `project_opportunities.status`: open, closed, completed, cancelled
+  (`required_team_size` defaults to 6 and is at least 1).
+  `teams.status`: open, full, closed. `team_members.team_role`: leader,
+  member. `team_members.status`: active, withdrawn, removed.
+  `team_applications.status`: pending, accepted, declined, withdrawn.
+  `student_team_profiles.profile_visibility`: team_leaders, opportunity_members,
+  private. `student_skills.proficiency_level` /
+  `opportunity_required_skills.required_level`: beginner, intermediate,
+  advanced. GPA is stored and shown only when `share_gpa_consent` is true
+  (with `gpa_consent_at` set); withdrawing consent hides it immediately.
+  Individual grades are not stored in this model — if shown later they come
+  from an authorised academic source under the same consent.
+- `floors.status` / `locations.status`: active, inactive, archived.
+  `indoor_maps.status`: draft, published, archived.
+  `locations.location_type`: lecture_room, lab, office, department, faculty,
+  entrance, stairs, elevator, other. `nav_nodes.node_type`: location,
+  corridor, stairs, elevator, entrance, waypoint. `nav_edges.edge_type`:
+  corridor, stairs, elevator, door, outdoor.
 
 ## Uniqueness rules (to enforce in the logical stage)
 
@@ -413,6 +541,19 @@ and explicit waypoints, so they can be rerouted by dragging.
   notification policy per (university, notification_type, channel).
 - `auth_tokens.token_hash` and `user_sessions.refresh_token_hash` are unique;
   tokens are single-use (`consumed_at`) and expire (`expires_at`).
+- One faculty code per university; one department code per faculty; one
+  subject code per department; one course offering per (subject, academic
+  period) while not archived.
+- One `coding_problem_details` row per question version; one test-case
+  position per coding problem; one result per (submission, test case).
+- One `student_team_profiles` row per membership; one skill per
+  (university, normalized_name); one student-skill per (profile, skill); one
+  required-skill per (opportunity, skill); one pending application per
+  (team, applicant); one active team membership per (opportunity, membership)
+  — a student cannot be in two teams for the same project.
+- One floor level per building; one published indoor map version per floor;
+  one location per classroom; no self-loop nav edges (`from_node_id` differs
+  from `to_node_id`, CHECK).
 - One chunk per (processing_job, chunk_index); `material_versions.indexed_job_id`
   points to a succeeded job of that same version.
 
@@ -448,7 +589,10 @@ meet, the paths must agree. Denormalised tenant/course keys
 `document_chunks`, `tutor_citations`, `instructor_questions`; `course_id` on
 `question_versions`, `quiz_questions`, `attempt_questions`, `quiz_attempts`,
 `attendance_records`, `tutor_citations`; `question_id` on `quiz_questions`,
-`attempt_questions`) exist so the logical stage can enforce agreement. They
+`attempt_questions`; `university_id` on `subjects`, `code_submissions`,
+`project_opportunities`, `student_team_profiles`, `skills`, `teams`, `floors`,
+`indoor_maps`, `locations`, `nav_nodes`, `nav_edges`; `opportunity_id` on
+`team_members`, `team_applications`) exist so the logical stage can enforce agreement. They
 are not free-standing data: each rule below names its enforcement mechanism —
 a composite foreign key on named columns, a unique index, a CHECK, or a
 trigger where no key path exists. Parent tables carry the matching unique keys
@@ -596,6 +740,69 @@ an agreement a child-side check already validated.
   checked at publish time (trigger on the quiz's transition to published,
   summing its composition rules); a draft may be temporarily inconsistent
   while being configured, a published quiz may not.
+- `faculties.university_id` is the tenant root for the academic chain:
+  `departments` faculty and university agree — composite FK
+  `departments(faculty_id, university_id)` → `faculties(id, university_id)`;
+  `subjects` department and university agree — composite FK
+  `subjects(department_id, university_id)` →
+  `departments(id, university_id)`; a course's subject, department and
+  university agree — composite FKs `courses(subject_id, department_id)` →
+  `subjects(id, department_id)` and `courses(subject_id, university_id)` →
+  `subjects(id, university_id)`, alongside the existing department/period
+  composite FKs. A course is one offering of a subject in one academic
+  period; all existing course-keyed data is unchanged.
+- Coding (v0.7): `coding_problem_details.question_version_id` must be a
+  version whose `question_type` is coding — trigger (type lives on the
+  version); `code_submissions` attempt answer, attempt question, question
+  version, course and university all agree — composite FKs
+  `(attempt_question_id, question_version_id, course_id)` →
+  `attempt_questions(id, question_version_id, course_id)` and
+  `(course_id, university_id)` → `courses(id, university_id)`, plus trigger
+  joining `attempt_answer_id` → its attempt question; a submission is only
+  accepted for the attempt's own drawn coding question and only while the
+  attempt is in progress — trigger. `submission_test_results` test case
+  belongs to the submitted problem — trigger joining submission → question
+  version → coding details → test cases. Hidden test cases
+  (`visibility = hidden`) are never exposed through any student-facing read
+  path — enforced in the API/RLS layer and covered by an isolation test.
+- Team formation (v0.8): opportunity course/university/creator agree —
+  composite FKs `(course_id, university_id)` and
+  `(created_by, university_id)` → `university_memberships(id, university_id)`;
+  profile membership/university agree the same way; team opportunity,
+  university and leader agree — composite FKs
+  `(opportunity_id, university_id)` →
+  `project_opportunities(id, university_id)` and
+  `(leader_membership_id, university_id)`; `team_members` and
+  `team_applications` opportunity matches their team's opportunity —
+  composite FK `(team_id, opportunity_id)` → `teams(id, opportunity_id)`;
+  member/applicant memberships belong to the opportunity's university —
+  trigger (membership → university vs opportunity → university), or
+  denormalise `university_id` in the logical stage. Team size cap: active
+  `team_members` per team never exceed the opportunity's
+  `required_team_size` — trigger locking the team row on insert/accept
+  (accepting an application creates the membership and fills the position
+  atomically in one transaction; the team flips to `full` /
+  `open_for_joiners = false` at capacity). One active membership per
+  (opportunity, membership) and one pending application per
+  (team, applicant) — partial unique indexes. GPA visibility: `gpa` may be
+  read by team leaders / opportunity members only while
+  `share_gpa_consent` is true — API/RLS rule with an isolation test;
+  consent withdrawal takes effect immediately.
+- Indoor navigation (v0.9): floor building/university agree — composite FK
+  `floors(building_id, university_id)` → `buildings(id, university_id)`;
+  map floor/university agree — composite FK
+  `indoor_maps(floor_id, university_id)` → `floors(id, university_id)`;
+  location building/floor/classroom/faculty/department all belong to its
+  university — composite FKs on each `(x_id, university_id)` pair where the
+  parent carries `university_id`, trigger for classroom/faculty/department
+  agreement with the location's building/floor; nav node map/floor/location
+  agree — composite FK `(indoor_map_id, floor_id)` →
+  `indoor_maps(id, floor_id)` plus trigger for the optional location;
+  nav edge endpoints belong to the edge's map — trigger (nodes carry
+  `indoor_map_id`), or composite FKs `(from_node_id, indoor_map_id)` and
+  `(to_node_id, indoor_map_id)` → `nav_nodes(id, indoor_map_id)` in the
+  logical stage. The graph is university-scoped; routes are computed
+  (Dijkstra/A*) and not stored.
 - Row-level security (if OD-11 chooses it): tables carrying `university_id`
   filter directly on it. Every other university-data table has no tenant key,
   so its policy works through a join; the policy path for each is:
@@ -616,7 +823,17 @@ an agreement a child-side check already validated.
   `attendance_correction_requests` → `attendance_records` via
   `attendance_record_id`;
   `import_errors` → `import_batches` via `batch_id`;
-  `membership_roles` → `university_memberships` via `membership_id`.
+  `membership_roles` → `university_memberships` via `membership_id`;
+  `coding_problem_details`, `coding_test_cases` → `question_versions` via
+  `question_version_id` / problem; `submission_test_results` →
+  `code_submissions` via `code_submission_id` (submissions carry
+  `university_id` directly); `student_skills` → `student_team_profiles` via
+  `profile_id`; `opportunity_required_skills` → `project_opportunities` via
+  `opportunity_id`; `team_members`, `team_applications` → `teams` via
+  `team_id` (teams/opportunities/profiles/skills carry `university_id`
+  directly; GPA columns additionally gated by consent, above);
+  `floors`, `indoor_maps`, `locations`, `nav_nodes`, `nav_edges` carry
+  `university_id` directly.
   Stated here so the DDL stage implements join policies rather than assuming
   a column. `tutor_messages` and `attempt_answers` will be large tables, so
   if OD-11 chooses RLS, add a denormalised `university_id` to those two
@@ -635,7 +852,13 @@ question under a membership that is not the conversation's; point
 version; file a correction request for another student's enrollment;
 publish a quiz whose composition counts do not sum to `question_count`;
 insert a chunk whose `course_id` differs from its material version's course;
-update a parent row's tenant/course key after children exist) and
+update a parent row's tenant/course key after children exist; attach a
+department to another university's faculty; offer a course from another
+department's subject; submit code for another attempt's question or after
+submission; read a hidden test case as a student; overfill a team beyond
+`required_team_size` by concurrent accepts; join two teams in one
+opportunity; read GPA without consent or after withdrawal; connect nav
+edges across maps/universities) and
 verify the database rejects it, plus a row-level-security test that a
 university-scoped session cannot read another university's rows in each tenant
 table, including the join-policy tables.
@@ -667,6 +890,20 @@ table, including the join-policy tables.
   references live in `tutor_sources`; fabricated citations are prohibited.
   `tutor_citations.cited_excerpt` snapshots the cited text and `chunk_id` is
   optional, so citations survive reprocessing or chunk deletion.
+- Scanned/image PDFs go through the `ocr` processing stage (v0.4) before
+  chunking; OCR output keeps page provenance like extracted text, and a
+  failed OCR stage fails the job visibly (`stage = ocr`), never silently
+  indexing empty text.
+- Tutor behaviour, reconciling BRD v1.2 with Development Versions v0.5: in
+  university/course scope the Tutor answers from published course materials
+  with citations; when course evidence is insufficient it says so and
+  refuses to present an ungrounded answer as course content, escalating to
+  the instructor where appropriate — and any broader/general or external
+  educational answer it does give is explicitly labelled
+  (`source_label = general_knowledge` / external `tutor_sources`), never
+  presented as the instructor's. "Refusal when evidence is insufficient"
+  (v0.5) and "labelled general knowledge" (BRD) are the same rule seen from
+  two sides: no unlabelled, ungrounded course answers.
 - Escalation copies only the question into `instructor_questions`; the
   instructor gets no access to the student's conversation (BR-18). Private
   Tutor conversations are not visible to instructors by default.
@@ -715,12 +952,48 @@ table, including the join-policy tables.
   (`ai_suggested_points`, `ai_feedback`, `ai_confidence`, `grading_status`);
   the final grade requires instructor approval (BR-08, BR-09).
   `attempt_answers.saved_at` supports per-answer autosave recovery.
+- The AI Tutor is disabled for a student while they have an active
+  (`in_progress`) quiz attempt (v0.7) — application rule checked against
+  `quiz_attempts` on every tutor request in university scope.
+- Score-only results (v0.7) are a configuration, not a schema change:
+  `results_release_mode` with `show_correct_answers = false` and
+  `show_explanations = false` shows the score only. Coding submissions feed
+  the same grading path: the latest completed submission's `score` becomes
+  the attempt answer's points (scaled to `attempt_questions.points`), with
+  per-test detail in `submission_test_results`; the sandbox runs isolated
+  with no network and no filesystem access beyond scratch, under the
+  problem's time/CPU/memory limits.
 - Quiz configuration is explicit, not a settings blob: `question_count`,
   `randomization_mode`, `results_release_mode`, `show_correct_answers`,
   `show_explanations`, plus `published_by`/`published_at`. A quiz draft may be
   empty while configured; publishing requires at least one approved question
   and a composition the approved bank can satisfy, otherwise the instructor
   is warned rather than the distribution silently changing (BRD 6.5).
+
+### Team formation (v0.8) and indoor navigation (v0.9)
+
+- Team formation is opportunity-scoped: admins/doctors create
+  `project_opportunities` (required size defaults to six, deadline,
+  course); students opt in via `student_team_profiles.open_to_join`, publish
+  skills/interests, browse open teams and apply; leaders accept/decline.
+  Accepting fills a position atomically and the cap is database-enforced
+  (mechanism in the isolation rules); a full team closes to joiners.
+  Withdrawal/replacement follow configurable rules on `team_members.status`
+  (withdrawn/removed rows are kept for audit; the freed position reopens
+  the team if the deadline has not passed). GPA is consent-gated data:
+  collected only for team matching, visible only to authorised viewers
+  while consent stands, and never the sole acceptance criterion — skills
+  and interests are modelled alongside it. Individual grades are not stored
+  in this model; showing them later requires an authorised academic source
+  under the same consent, not a new profile column invented here.
+- Indoor navigation is a stored graph, computed routes: admins manage
+  buildings, floors, published `indoor_maps`, `locations` (rooms, labs,
+  offices, faculty/department homes, entrances, stairs, elevators) and the
+  `nav_nodes`/`nav_edges` graph over each map; shortest paths are computed
+  at request time (Dijkstra/A* over `weight`, honouring `is_accessible`
+  for step-free routing) and route instructions are generated, not stored.
+  Cross-floor movement is edges of type stairs/elevator between nodes on
+  different floors' maps of the same building.
 
 ### Attendance, timetable, notifications, operations
 
@@ -777,12 +1050,22 @@ table, including the join-policy tables.
 ## Scope and future extension map
 
 This ERD is adopted as the project's stable core design, not a version-one
-throwaway. It covers the full BRD v1.2 initial release: every Must Have and
-Should Have, for both services — the free Global AI Tutor and the subscription
-University Platform — including identity/membership separation, materials and
-RAG provenance, source-labelled tutoring, instructor-approved quizzes and
+throwaway. It covers **both** governing scopes: the full BRD v1.2 initial
+release (every Must Have and Should Have, for both services — the free Global
+AI Tutor and the subscription University Platform) **and** the team's
+Development Versions v0.1–v1.0 in full, including the modules the BRD had
+left future: faculties/subjects (v0.3), OCR ingestion (v0.4), coding
+assessment with sandbox (v0.7), AI-assisted team formation (v0.8) and indoor
+navigation (v0.9). Identity/membership separation, materials and RAG
+provenance, source-labelled tutoring, instructor-approved quizzes and
 grading, attendance, timetable, analytics derivation, notifications, import,
-audit, and AI usage logging. Two initial-release concerns are deliberately
+audit, and AI usage logging are all included.
+
+**Phased implementation:** the design is complete now; the database is built
+in phases. Each version's tables are created by migration when that version
+starts — future tables are not created empty in advance. In particular, GPA
+data is only collected at v0.8, with explicit student consent, never earlier
+just because the column exists in this design. Two initial-release concerns are deliberately
 not modelled yet and are deferred, not covered: fair-use caps on the free
 Global Tutor (usage is logged; the policy/limit table waits for OD-15) and
 configurable data retention/deletion (BRD 8.12, 6.4 C; deferred to OD-16).
@@ -791,9 +1074,29 @@ Implementation order may phase delivery
 already has a home for the whole initial release, so phasing needs no
 redesign.
 
+### Development-version coverage (v0.1–v1.0)
+
+| Version | Covered by |
+|---|---|
+| v0.1 Foundation | No entities (repo/Docker/CI); this design is the database foundation it sets up |
+| v0.2 Backend Core & Identity | `users`, `auth_tokens`, `user_sessions`, `universities`, `university_memberships`, `roles`, `membership_roles` (University Admin / Doctor / Student roles; TA via `course_instructors.teaching_role = teaching_assistant`), `platform_role_assignments`, `support_access_grants`, `university_settings` — page 1 |
+| v0.3 Academic Structure | `faculties`, `departments`, `subjects`, `courses`, `academic_periods`, `enrollments`, `course_instructors`, `topics` — pages 1, 4 |
+| v0.4 Materials & Ingestion | `material_folders`, `materials`, `material_versions`, `tags`, `material_tags`, `material_topics`, `processing_jobs` (incl. `ocr` stage), `document_chunks` — page 2 |
+| v0.5 AI Tutor & RAG | `tutor_conversations`, `tutor_messages`, `tutor_citations`, `tutor_sources`, `instructor_questions`, `ai_usage_logs` — page 3 |
+| v0.6 Question Bank & Quiz Generation | `questions`, `question_versions`, `question_options`, `topics`, `question_topics`, `quiz_composition_rules`, `quiz_sources` — page 4 |
+| v0.7 Assessment, Grading & Coding Sandbox | `quizzes`, `quiz_questions`, `quiz_attempts`, `attempt_questions`, `attempt_answers` — page 4; `coding_problem_details`, `coding_test_cases`, `code_submissions`, `submission_test_results` — page 6 |
+| v0.8 Team Formation | `project_opportunities`, `student_team_profiles`, `skills`, `student_skills`, `opportunity_required_skills`, `teams`, `team_members`, `team_applications` — page 7 |
+| v0.9 Indoor Navigation | `buildings`, `classrooms` — page 5; `floors`, `indoor_maps`, `locations`, `nav_nodes`, `nav_edges` — page 8 |
+| v1.0 Integration & Final Release | No new entities; integration/security/evaluation over the whole model, incl. `audit_logs`, `notifications`, `import_batches`, `import_errors` — page 5 |
+
+BRD-only scope with no development version (Global AI Tutor, attendance,
+timetable, notifications, import, analytics derivation) is likewise covered
+above; implementation order between the two scopes is a team decision, the
+data model already has a home for both.
+
 No design covers unknown future requirements forever, and this one does not
-claim to. What it does claim is narrower and checkable: each future or
-out-of-scope item named in the BRD, and each deferred modelling choice,
+claim to. What it does claim is narrower and checkable: each remaining future or
+out-of-scope item, and each deferred modelling choice,
 attaches to an existing extension point below by adding new tables or columns
 only — with one acknowledged exception: course offerings keep the committed
 copy-to-new-offering procedure, because the alternative (a catalogue-level
@@ -803,8 +1106,6 @@ claimed away here.
 
 | Future / deferred item | Extension point in the current model | What gets added later |
 |---|---|---|
-| Coding assessment | `question_versions.question_type`, `attempt_answers`, `quiz_attempts` | New question type value plus code-submission/run-result tables keyed to attempt answers |
-| Indoor wayfinding | `buildings`, `classrooms`, `lectures` | Floor/space graph and route tables referencing buildings/classrooms |
 | Native mobile apps | `users`, `user_sessions`, `notifications` | Device/push-token table per user; no schema change to academic data |
 | Advanced learner profiling / adaptive paths | `users`, `enrollments`, `attempt_answers`, `tutor_messages`, `topics` | Profile/knowledge-state and learning-path tables derived from existing attempt/topic data |
 | Voice tutor | `tutor_conversations`, `tutor_messages`, `ai_usage_logs` | Audio artefact references on messages and new usage feature values |
@@ -812,7 +1113,6 @@ claimed away here.
 | Multi-university scale-out | `universities` tenant keys on every institutional table | No new core tables; tenancy mechanism (OD-11) and capacity work only |
 | University-hosted deployment | Whole model (PostgreSQL/pgvector, tenant keys) | Deployment/packaging change; schema travels as-is |
 | Smart scheduling / timetable optimisation | `lectures`, `classrooms`, `course_instructors`, `academic_periods` | Constraint/preference and solver-run tables feeding lecture creation |
-| Faculties above departments | `departments`, `universities` | `faculties` table and a faculty key on departments |
 | Course offerings / sections | `courses` (one row = one offering per period), `enrollments`, `lectures` | `course_offerings`/`sections` tables; bank/topics/materials copied per the committed copy-to-new-offering procedure (catalogue-level bank would re-key them — acknowledged possible future re-keying) |
 | Recurring lecture series | `lectures` (individual occurrences) | Series/recurrence table generating lecture occurrences |
 | Multi-answer MCQ | `attempt_answers.selected_option_id` (single path today) | Selection join table, only if the SRS enables it |
@@ -834,13 +1134,13 @@ silently.
 - **OD-14 / OD-15** — free Global Tutor operating costs and fair-use policy; usage is logged so limits can be set from evidence, but no cap/policy table exists until OD-15 lands.
 - **OD-20** — final MVP boundaries. This model covers the initial release; implementation order still starts with the University Platform slice, with the Global Tutor as a thin layer.
 - **OD-18 / OD-16** — commercial agreements and data retention. Only `universities.subscription_status` is modelled; pricing, payment plans and configurable retention/deletion (BRD 8.12, 6.4 C) are deliberately deferred until these decisions land.
-- Deferred modelling choices for the SRS, not silently assumed here: a faculty level above departments (departments are flat in the pilot), `course_offerings`/sections (pilot rule: one course row per period), recurring lecture series (lectures are individual occurrences), asynchronous report/export jobs (exports are derived on demand), span-level source labels, per-membership notification preferences, and attendance location-evidence fields (pending the OD-01 to OD-05 feasibility test).
+- Deferred modelling choices for the SRS, not silently assumed here: `course_offerings`/sections (pilot rule: one course row per period), recurring lecture series (lectures are individual occurrences), asynchronous report/export jobs (exports are derived on demand), span-level source labels, per-membership notification preferences, and attendance location-evidence fields (pending the OD-01 to OD-05 feasibility test).
 
 ## Traceability
 
-Each entity above cites the BRD v1.2 section it comes from. Business rules are
-referenced as BR-01 to BR-22 and open decisions as OD-01 to OD-20, matching the
-BRD numbering. The next stage is the logical model (full
+Each entity above cites the BRD v1.2 section or development version (v0.1–v1.0)
+it comes from. Business rules are referenced as BR-01 to BR-22 and open
+decisions as OD-01 to OD-20, matching the BRD numbering. The next stage is the logical model (full
 columns, types, unique/check constraints and indexes), then PostgreSQL DDL with
 pgvector for the backend team to turn into migrations.
 
