@@ -10,6 +10,26 @@ By combining modern web technologies with Large Language Models (LLMs), Retrieva
 
 ---
 
+## Current Milestone: Requirements (24 December 2026)
+
+The BRD (v1.5.3) and SRS (v0.3) are **drafts for supervisor review**, not approved. See the [requirements documents](docs/requirements/README.md) and the [market research status](docs/market-research/README.md).
+
+**Problem and objectives.** University learning tools and academic support are fragmented. The BRD proposes an integrated platform with course-grounded AI tutoring, instructor-approved assessment, attendance and analytics, in Arabic and English, plus a separate Global AI Tutor. Its business goals are in BRD section 2.
+
+**MVP status.** Scope is proposed for a graduation prototype of about three months. Effort has not been estimated, no pilot university is confirmed, and nothing has been implemented or deployed.
+
+> **Unresolved scope conflict.** BRD v1.5.3 treats team formation, indoor navigation and programming assessments as **future** work. The [scope change record of 18 December 2026](docs/database/erd/SCOPE_CHANGE_RECORD.md), based on BRD v1.2, puts team formation, indoor navigation and coding assessment **in scope**, as do the feature list below and the system design. The project owner and supervisor need to decide which applies.
+
+**Awaiting decision.** Whether the MVP fits the time and team, who approves the BRD and by what deadline, and the other items in the decision register.
+
+**Research and testing limits.** Research files are still to be added. No product tests or feasibility studies have been run.
+
+**ERD and database design** are a separate phase and not part of this milestone. The earlier files under `docs/database/` and `docs/system-design/` have not been reconciled with BRD v1.5.3.
+
+**Next:** resolve the scope conflict, obtain supervisor review, add the research files, then reconcile the database design.
+
+---
+
 ## Overview
 
 EduPilot AI is built around three main objectives:
