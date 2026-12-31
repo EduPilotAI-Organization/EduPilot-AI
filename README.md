@@ -14,11 +14,11 @@ By combining modern web technologies with Large Language Models (LLMs), Retrieva
 
 The governing requirements are **BRD v1.9** and **SRS v0.7** (working drafts dated 26 December 2026, pending supervisor approval — not yet baselined). See the [requirements documents](docs/requirements/README.md), [Architecture](docs/system-design/README.md), [ERD](docs/database/erd/README.md), [Use Case diagrams](docs/design/use-case/README.md) and [Activity diagrams](docs/design/activity/README.md).
 
-**MVP scope (decided).** One unified account; free Global AI Tutor (age 16+, never uses university materials) plus a subscription University Platform pilot: course materials with RAG answers and page citations, instructor-approved quizzes, AI short-answer grading with individual instructor approval, gradebook (fixed Final 50 / Coursework 50), timetable, instructor-manual attendance at the end of the lecture (Wi-Fi conditional/unproven, NFC disabled), notifications, import/reports and audit.
+**MVP scope (decided).** One unified account; free Global AI Tutor (age 16+, never uses university materials) plus a University Platform pilot ("subscription" is the commercial model with the university, handled outside the system — there is no billing, payment or subscription management inside the MVP; students and instructors never pay in the product): course materials with RAG answers and page citations, instructor-approved quizzes, AI short-answer grading with individual instructor approval, gradebook (fixed Final 50 / Coursework 50), timetable, instructor-manual attendance at the end of the lecture (Wi-Fi conditional/unproven, NFC disabled), notifications, import/reports and audit.
 
 **Future additions only (not in MVP).** Coding assessment, student team formation and indoor navigation may be added later; the design keeps extension points but ships no services, tables or code execution for them in the MVP. This supersedes the 18 December 2026 scope-change record based on BRD v1.2.
 
-**Awaiting decision.** Supervisor approval of BRD v1.9/SRS v0.7, whether the MVP fits team time/capacity, and the physical database choices listed in the ERD README. Nothing has been implemented or deployed yet; specified tests have not been run.
+**Awaiting decision (external).** Supervisor approval of BRD v1.9/SRS v0.7 and whether the MVP fits team time/capacity. Physical database choices are decided (31 Dec 2026, see ERD README). Nothing has been implemented or deployed yet; specified tests have not been run.
 
 ---
 
@@ -149,30 +149,19 @@ The following diagram illustrates the intended interaction between the platform'
 
 ```mermaid
 flowchart TD
-    U[Students, Instructors, Administrators]
-    U --> FE[Next.js Frontend]
-    FE --> API[FastAPI Backend]
-
-    API --> AUTH[Authentication and Authorization]
-    API --> DB[(PostgreSQL + pgvector)]
-
-    API --> CM[Course Management]
-    CM --> DP[Document Processing and OCR]
-    DP --> DB
-
-    API --> AI[AI Services]
-    AI --> RAG[RAG Pipeline]
-    RAG --> DB
-    RAG --> LLM[Hosted LLM API]
-
-    AI --> QG[Question Generation]
-    AI --> GR[AI-Assisted Grading]
-
-    API --> ASM[Assessment Management]
-    ASM --> DB
-
-    API --> AN[Academic Analytics]
+    B[Browser: Students, Instructors, Administrators]
+    B -->|HTTPS only| NX[Next.js Web App]
+    NX -->|server-side, internal network| API[FastAPI Modular Monolith]
+    API --> DB[(PostgreSQL 16 + pgvector)]
+    API --> OS[Object Storage]
+    API -->|inference| AI[Replaceable AI Provider]
+    API --> Q[PostgreSQL Job Queue - no Redis]
+    Q --> W[Background Worker]
+    W --> DB
+    W --> OS
+    W -->|embeddings BGE-M3 1024-d| AI
 ```
+The browser never calls FastAPI directly; only the Next.js server does, over the internal network. This matches docs/system-design/README.md, which is the authoritative architecture description.
 
 *Note: This diagram represents the proposed architecture and does not imply that these components have already been implemented.*
 
