@@ -1054,7 +1054,7 @@
           <mxGeometry as="geometry" x="0" y="140.0" width="410" height="25" />
         </mxCell>
         <mxCell id="115" value="CourseConversation&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[U]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="1290" y="150" width="410" height="190.0" />
+          <mxGeometry as="geometry" x="1290" y="150" width="410" height="240" />
         </mxCell>
         <mxCell id="116" value="&lt;b&gt;&lt;font color=&quot;#8A5A00&quot;&gt;PK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;b&gt;id&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="115" vertex="1">
           <mxGeometry as="geometry" x="0" y="40" width="410" height="25" />
@@ -1063,13 +1063,13 @@
           <mxGeometry as="geometry" x="0" y="90.0" width="410" height="25" />
         </mxCell>
         <mxCell id="118" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;course_offering_id → CourseOffering" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="115" vertex="1">
-          <mxGeometry as="geometry" x="0" y="115.0" width="410" height="25" />
+          <mxGeometry as="geometry" x="0" y="140" width="410" height="25" />
         </mxCell>
         <mxCell id="119" value="&lt;font color=&quot;#33475E&quot;&gt;private to the student&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="115" vertex="1">
-          <mxGeometry as="geometry" x="0" y="140.0" width="410" height="25" />
+          <mxGeometry as="geometry" x="0" y="165" width="410" height="25" />
         </mxCell>
         <mxCell id="120" value="&lt;font color=&quot;#33475E&quot;&gt;locked when membership ends&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="115" vertex="1">
-          <mxGeometry as="geometry" x="0" y="165.0" width="410" height="25" />
+          <mxGeometry as="geometry" x="0" y="190" width="410" height="25" />
         </mxCell>
         <mxCell id="121" value="Material&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[U]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="70" y="411" width="410" height="240.0" />
@@ -1416,7 +1416,13 @@
         <mxCell id="fix3_CourseMessageSource_6" value="cited revision; location" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="155" vertex="1">
           <mxGeometry as="geometry" x="0" y="190" width="410" height="25" />
         </mxCell>
-        <mxCell id="fix2_note_3" value="&lt;b&gt;Composite constraints:&lt;/b&gt; Material.folder_id → MaterialFolder must share the same course_offering_id (composite FK on offering+folder). MaterialTopic: Topic.course_id must equal the course of Material's offering (composite FK / trigger-checked)." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="70" y="1249" width="1630" height="58" as="geometry" /></mxCell></root>
+        <mxCell id="fix2_note_3" value="&lt;b&gt;Composite constraints:&lt;/b&gt; Material.folder_id → MaterialFolder must share the same course_offering_id (composite FK on offering+folder). MaterialTopic: Topic.course_id must equal the course of Material's offering (composite FK / trigger-checked)." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="70" y="1249" width="1630" height="58" as="geometry" /></mxCell><mxCell id="fix_CourseConversation_enrollment" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;enrollment_id → Enrollment (composite)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="115" vertex="1">
+          <mxGeometry as="geometry" x="0" y="115" width="410" height="25" />
+        </mxCell>
+        <mxCell id="fix_CourseConversation_composite" value="&lt;font color=&quot;#33475E&quot;&gt;membership = enrollment membership; same offering&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="115" vertex="1">
+          <mxGeometry as="geometry" x="0" y="215" width="410" height="25" />
+        </mxCell>
+        </root>
     </mxGraphModel>
   </diagram>
   <diagram id="erd-page-5" name="5. Questions &amp; Quizzes">
