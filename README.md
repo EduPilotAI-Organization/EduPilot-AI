@@ -10,23 +10,15 @@ By combining modern web technologies with Large Language Models (LLMs), Retrieva
 
 ---
 
-## Current Milestone: Requirements (24 December 2026)
+## Current Milestone: Design (31 December 2026)
 
-The BRD (v1.5.3) and SRS (v0.3) are **drafts for supervisor review**, not approved. See the [requirements documents](docs/requirements/README.md) and the [market research status](docs/market-research/README.md).
+The governing requirements are **BRD v1.9** and **SRS v0.7** (working drafts dated 26 December 2026, pending supervisor approval — not yet baselined). See the [requirements documents](docs/requirements/README.md), [Architecture](docs/system-design/README.md), [ERD](docs/database/erd/README.md), [Use Case diagrams](docs/design/use-case/README.md) and [Activity diagrams](docs/design/activity/README.md).
 
-**Problem and objectives.** University learning tools and academic support are fragmented. The BRD proposes an integrated platform with course-grounded AI tutoring, instructor-approved assessment, attendance and analytics, in Arabic and English, plus a separate Global AI Tutor. Its business goals are in BRD section 2.
+**MVP scope (decided).** One unified account; free Global AI Tutor (age 16+, never uses university materials) plus a subscription University Platform pilot: course materials with RAG answers and page citations, instructor-approved quizzes, AI short-answer grading with individual instructor approval, gradebook (fixed Final 50 / Coursework 50), timetable, instructor-manual attendance at the end of the lecture (Wi-Fi conditional/unproven, NFC disabled), notifications, import/reports and audit.
 
-**MVP status.** Scope is proposed for a graduation prototype of about three months. Effort has not been estimated, no pilot university is confirmed, and nothing has been implemented or deployed.
+**Future additions only (not in MVP).** Coding assessment, student team formation and indoor navigation may be added later; the design keeps extension points but ships no services, tables or code execution for them in the MVP. This supersedes the 18 December 2026 scope-change record based on BRD v1.2.
 
-> **Unresolved scope conflict.** BRD v1.5.3 treats team formation, indoor navigation and programming assessments as **future** work. The [scope change record of 18 December 2026](docs/database/erd/SCOPE_CHANGE_RECORD.md), based on BRD v1.2, puts team formation, indoor navigation and coding assessment **in scope**, as do the feature list below and the system design. The project owner and supervisor need to decide which applies.
-
-**Awaiting decision.** Whether the MVP fits the time and team, who approves the BRD and by what deadline, and the other items in the decision register.
-
-**Research and testing limits.** Research files are still to be added. No product tests or feasibility studies have been run.
-
-**ERD and database design** are a separate phase and not part of this milestone. The earlier files under `docs/database/` and `docs/system-design/` have not been reconciled with BRD v1.5.3.
-
-**Next:** resolve the scope conflict, obtain supervisor review, add the research files, then reconcile the database design.
+**Awaiting decision.** Supervisor approval of BRD v1.9/SRS v0.7, whether the MVP fits team time/capacity, and the physical database choices listed in the ERD README. Nothing has been implemented or deployed yet; specified tests have not been run.
 
 ---
 
@@ -71,7 +63,6 @@ Intelligent tools that help instructors prepare academic assessments using cours
 
 - Multiple-choice question generation.
 - Written question generation.
-- Programming question generation.
 - Course-grounded question generation.
 - Instructor review, editing, approval, and rejection workflows.
 - Question bank management.
@@ -84,11 +75,9 @@ A comprehensive assessment environment supporting different question formats and
 
 - Multiple-choice assessments.
 - Written assessments.
-- Coding assessments.
 - Student submissions and assessment management.
 - Automatic evaluation where appropriate.
 - AI-assisted written-answer evaluation.
-- Coding assessment evaluation.
 - Feedback and explanations.
 - Instructor review and modification of AI-assisted grades.
 - Grading history and audit records.
@@ -119,25 +108,9 @@ Data-driven dashboards that provide useful insights into academic performance an
 
 Interactive charts and visual reports help users understand academic information more effectively.
 
-### 6. Student Team Formation
+### 6. Future additions (not in MVP)
 
-A collaborative feature that helps students discover peers and organize academic teams.
-
-- Student profiles with optional information sharing.
-- Manual student search and discovery.
-- Team creation and management.
-- Support for teams of 2–6 members.
-
-### 7. Indoor Campus Navigation
-
-An indoor navigation service designed to help students and university visitors find locations within campus buildings.
-
-- Indoor floor maps.
-- Destination selection.
-- Route calculation.
-- Shortest-path navigation.
-- Step-free route options.
-- QR-based navigation starting points.
+Coding assessment, student team formation and indoor campus navigation are future additions only, possibly never built. No MVP feature, table or service depends on them.
 
 ---
 
@@ -145,7 +118,7 @@ An indoor navigation service designed to help students and university visitors f
 
 | Role | Main Capabilities |
 |---|---|
-| Student | Access learning materials, interact with the AI Tutor, complete assessments, track academic progress, and participate in team formation. |
+| Student | Access learning materials, interact with the AI Tutor, complete assessments, track academic progress. |
 | Instructor / TA | Manage courses and materials, create assessments, review AI-generated content, evaluate submissions, and monitor student performance. |
 | Administrator | Manage platform users and oversee academic and operational activities. |
 
@@ -199,8 +172,6 @@ flowchart TD
     ASM --> DB
 
     API --> AN[Academic Analytics]
-    API --> TF[Team Formation]
-    API --> NAV[Indoor Navigation]
 ```
 
 *Note: This diagram represents the proposed architecture and does not imply that these components have already been implemented.*
@@ -232,8 +203,7 @@ EduPilot AI is currently in the requirements and system design stage. The platfo
 | Assessment Management | Planned |
 | AI-Assisted Grading | Planned |
 | Dashboards and Analytics | Planned |
-| Student Team Formation | Planned |
-| Indoor Campus Navigation | Planned |
+| Coding Assessment / Team Formation / Indoor Navigation | Future only — not in MVP |
 
 ## Academic Context
 

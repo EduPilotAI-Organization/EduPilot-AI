@@ -41,3 +41,10 @@ Key type (UUID vs bigint), RLS enforcement vs composite-FK-only, audit target re
 - Migrations: versioned Alembic migrations, applied on deploy, tested on a copy before defence; daily backup keep 7 with restore test.
 - Queue failure: jobs retry with backoff, dead-letter/failed state visible to admins, ingestion idempotent by content hash; failed AI job never blocks manual flows.
 - Monitoring/observability: structured logs, health endpoints, error tracking, basic metrics (requests, job failures, AI latency/cost); alert on repeated failures. No enterprise SIEM for MVP.
+
+## Design-closure fixes (31 Dec 2026)
+- Version alignment: BRD v1.9 / SRS v0.7 PDFs now live in `docs/requirements/BRD/` and `docs/requirements/SRS/`; root README unified to the MVP scope (coding assessment, team formation, indoor navigation = future only).
+- ERD consistency constraints closed in erd_table_list.csv: QuizAttempt version↔quiz, AssessmentItem scheme-item↔offering/scheme, GradebookEntry enrollment↔assessment↔scheme version, CourseConversation enrollment↔offering with server-side access re-check. Implement as composite FKs including the shared key, trigger-checked only where a join is unavoidable.
+- Architecture connections verified in Container and Deployment diagrams: Browser → Next.js only; Next.js server → internal FastAPI; API → AI Provider; Worker → AI Provider, PostgreSQL and Object Storage. Wi-Fi attendance remains conditional/unproven; manual baseline, NFC disabled.
+- Activity coverage: 117/162 requirements have detailed Activity behaviour; the other 45 were checked against SRS v0.7 + RTM v1.9/v0.7 on 31 Dec 2026 — all 45 present in the RTM and governed by SRS text + Use Case associations. No new diagrams; add one only if a workflow proves ambiguous in implementation.
+- Still open (not design-closed formally): supervisor approval of BRD v1.9/SRS v0.7, MVP capacity fit, and physical choices above before schema freeze.

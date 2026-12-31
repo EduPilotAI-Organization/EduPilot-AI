@@ -212,3 +212,6 @@ This is a traceability check, not a proof that every branch of every requirement
 
 ## Coverage note (v2)
 117 of 162 active requirements have detailed Activity behaviour; the remaining 45 are governed by SRS text + Use Case associations and are implemented/tested from the SRS wording. They are not missing requirements — add Activity pages only if a workflow proves ambiguous during implementation.
+
+## 45-requirement check (31 Dec 2026)
+The 45 requirements without detailed Activity flows were checked against SRS v0.7 and the RTM (v1.9/v0.7): all 45 are present in the RTM and governed by SRS text + Use Case associations (server-side authorization, structure/tenancy rules, Global Tutor privacy, question-bank versioning, quiz integrity, monitoring, data protection). None is an ambiguous multi-step workflow needing a new diagram now; add Activity pages only if implementation exposes ambiguity.
