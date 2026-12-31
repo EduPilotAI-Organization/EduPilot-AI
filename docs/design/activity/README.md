@@ -9,3 +9,5 @@ Standard UML activity notation: solid circle for the initial node, bullseye for 
 ## Coverage
 
 117 of 162 active requirements have detailed activity behaviour; the remaining 45 are governed by the SRS text and use cases and are traced in the traceability matrix. Attendance is instructor-manual at the end of the lecture by default; Wi-Fi validation is conditional and NFC is disabled in the MVP.
+
+The 162 figure is the active functional-requirement subset traced to activity/use-case behaviour, not the full BRD/SRS register count (which also includes non-functional, interface and governance items).

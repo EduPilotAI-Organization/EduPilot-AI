@@ -19,3 +19,7 @@ Solid arrows show synchronous requests or direct data access. Dashed arrows show
 ## Physical decisions
 
 UUID primary keys; tenant isolation by composite foreign keys including `university_id`, without row-level security in the MVP; audit events use `target_type` + `target_id`; bounded JSONB settings validated in the application layer.
+
+## Context boundary
+
+The context page shows users and external systems only; Course Tutor RAG and the Background Worker are internal containers. University Platform commercial arrangements are handled outside the system; there is no in-product billing or subscription management in the MVP.

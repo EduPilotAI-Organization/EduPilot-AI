@@ -27,3 +27,7 @@ Cardinality symbols sit directly at the entity boundary they describe.
 ## Physical decisions
 
 UUID primary keys; composite-FK tenant isolation including `university_id`, without row-level security in the MVP; audit `target_type` + `target_id`; bounded JSONB settings; BGE-M3 embeddings pinned at `vector(1024)`; PostgreSQL job queue.
+
+## Integrity and job lifecycle
+
+CourseConversation is bound to a specific enrollment. SharedOffering uses one offering and its instructor assignment for both departments. Composite constraints keep quiz topics, extra attempts, recommendations, grade contributions and department history in the same course/offering/university context. GradebookEntry stores one grading scheme, constrained to match its assessment item. ContentPassage embeddings are pgvector `vector(1024)` (BGE-M3). AIProcessingJob uses leases, bounded retries with backoff, idempotency per material version/job/model, stuck-job recovery and a dead-letter failed state.
