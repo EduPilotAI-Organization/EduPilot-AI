@@ -1,210 +1,43 @@
-# EduPilot AI — System Design
+# EduPilot AI — Phase 5 Architecture + Phase 6 ERD (v0.7 baseline)
 
-> **Status:** approved (18 Dec 2026) — Claude's audit fixes applied and
-> final approval confirmed. Built on the approved ERD
-> (73 entities, 191 relationships) and Development Versions v0.1–v1.0.
-> Simple on purpose: one web app, one backend, one database, heavy work in
-> the background. Anyone on the team should understand the whole system from
-> page 1 of the diagram.
+Based on BRD v1.9, SRS v0.7, ERD Design Specification v0.2 (84 entities), decision log PO-01..PO-44 and 31 Dec 2026 ratifications: fixed 50/50 grade split, NFC disabled in MVP, security-suspended attempt counts provisionally until instructor review (OM-38), no program-level enrollment limits (OM-42), stored study year (OM-44), administrator appointment chain (OM-45).
 
-Diagrams: `EduPilot_AI_System_Design.drawio` (editable) with PNG exports —
-1. System Architecture, 2. Key Flows, 3. Deployment & Environments.
+## Architecture (EduPilot_AI_Architecture.drawio, 3 pages)
+1. C4 context/containers 2. Key flows 3. Deployment.
+- Next.js/TypeScript web (Arabic/English RTL/LTR), FastAPI modular monolith (not microservices), background worker, PostgreSQL+pgvector, object storage, replaceable AI provider abstraction, email/search/video external services.
+- Modules: Identity & Membership, Academic Structure, Materials & Ingestion, Course Tutor RAG, Global Tutor, Quiz & Grading, Gradebook, Attendance & Timetable, Learning Loop, Notifications, Import/Reports, Audit & Retention.
+- Every request checks authentication, tenant (university), department/shared-course boundary (PO-03/PO-44), one role per university (PO-01), TA delegation (PO-10). No self-approval (PO-21).
+- Global Tutor never reads university materials/results; Course Tutor answers only from published ready materials with file+page citations, labelled general knowledge or refusal. Ingestion: direct text extraction first, vision/OCR only for image/handwritten pages, chunk per page/slide, BGE-M3 embeddings, hybrid vector+PostgreSQL Full-Text Search (ts_rank) search, reranker.
+- AI failure: retry/fallback if configured, else clear unavailable message + logged error, never fabricated. Minimum data to provider, no training on materials.
+- Baseline: 1 university/department, ~500 students, ~50 concurrent attempts. Docker demo link + laptop fallback. Daily backup keep 7.
+- Future coding assessment, team formation, indoor navigation: extension points only, no services/tables in MVP. Coding sandbox removed from MVP.
 
-## The system in one paragraph
+## ERD (EduPilot_AI_ERD.drawio, 8 pages, 84 entities)
+Pages: 1 Identity/Global, 2 Tenancy/Academic, 3 Enrollment/Limits/Delegation, 4 Materials/RAG, 5 Questions/Quizzes, 6 Gradebook, 7 Attendance/Timetable, 8 Operations/Audit/Retention.
+- Surrogate PK `id` everywhere; business uniques per erd_table_list.csv.
+- Tenant isolation: university-owned rows carry `university_id`; composite FKs include it, so no cross-university reference is representable. RLS-ready.
+- History/audit append-only: AccountStateChange, RoleAssignment, MembershipDepartmentHistory, StudyYearRecord, GradeChange, AttendanceChange, AuditEvent.
+- Enrollment limit policy per university+department+term (credit-hours / course-count / both / none), exceptions audited, violation flags on policy change. No program entity.
+- Grade scheme: fixed Final 50 + Coursework 50, instructor configures components inside categories; released grades keep scheme version.
+- Attempt states include Suspended (provisional count, instructor review), Voided, Submitted/Auto-submitted; limits span quiz versions, new attempts use latest version.
+- Attendance: manual baseline, window last 15 minutes by default, NFC entities present but disabled, cancelled lectures excluded, latest finalized version only with reopen audit event.
+- Retention rules versioned, no preconfigured periods, legal hold overrides deletion, minimum audit record kept.
+- Full PK/FK/unique/rule summary: erd_table_list.csv (84 rows).
 
-Users open a **Next.js web app**. It talks over HTTPS to **one FastAPI
-backend** organised into modules (identity, academic, materials, tutor, quiz,
-coding, teams, navigation, operations). Everything is stored in **one
-PostgreSQL database with pgvector** for embeddings. Uploaded files live in
-**file storage**. Slow work — extracting text, OCR, chunking, embedding —
-runs in a **background worker** so the user never waits on it. Student code
-runs in an **isolated sandbox** reached only through the worker. The backend
-and worker call **external services** (LLM, embeddings, web search, email)
-when they need them.
+## Open choices (physical stage)
+Key type (UUID vs bigint), RLS enforcement vs composite-FK-only, audit target representation, settings storage shape, embedding dimension/model pinning, queue technology. Supervisor approval of baseline still pending; schema not frozen.
 
-Solid arrow = answer now. Dashed arrow = background job, result later.
+## ChatGPT review fixes (v2, 31 Dec 2026)
+- Department hierarchy: `parent_department_id` self-reference (faculty parent, department child); CHECK Course links kind='department' only.
+- Composite constraints (same-course/offering, beyond tenant): Material↔MaterialFolder same offering; MaterialTopic topic course = material offering course; QuizQuestionSnapshot question course = quiz offering course; AttendanceRecord enrollment offering = lecture offering. Implement as composite FKs including the shared key, or trigger-checked where a join is needed.
+- NotificationPreference: nullable university_id unique enforced by two partial unique indexes or UNIQUE NULLS NOT DISTINCT.
+- Architecture consistency: Browser → Next.js only; Next.js server → internal FastAPI (API not browser-exposed). Worker → PostgreSQL + Object Storage + Cloud AI Provider in both Container and Deployment diagrams.
+- Wi-Fi attendance: conditional, feasibility unproven, university infrastructure integration TBD; manual last-15-minutes baseline, NFC disabled.
 
-## Components and owners
-
-| Component | What it does | Owner |
-|---|---|---|
-| Web app (Next.js + TypeScript) | All pages: student, doctor/TA, admin, Global Tutor. Arabic/English with RTL. | Frontend (2) |
-| Backend API (FastAPI) | All business rules, permissions, and module logic. One deployable app. | Backend (2), with data/AI pair on AI modules |
-| PostgreSQL + pgvector | All data from the approved ERD, plus embedding vectors for search. | Data/AI pair (schema), backend (migrations) |
-| File storage | Uploaded materials and indoor maps. Local disk in development, object storage later (open decision). | Backend |
-| Background worker | Material processing: extract → OCR if scanned → chunk → embed → index; also code jobs, large imports, slow AI jobs. Reports status and errors. One ingestion job at a time on the demo server (extraction models need several GB of RAM; models baked into the image). | Data/AI pair |
-| Code sandbox | Runs student code isolated: no database, no network, no Docker socket, restricted filesystem, time/CPU/memory limits. Only the worker talks to it. | Backend + data/AI pair |
-| External AI services | LLM (Tutor, quiz generation, short-answer grading), embeddings (worker), web search (Global Tutor). Providers still open, with deadlines below. | Data/AI pair |
-| Email service | Account activation and password-reset emails (v0.2, via `auth_tokens`) and email notifications (BRD 6.10). SMTP vs provider is an open decision to close before v0.2. | Backend |
-
-## Why one backend (modular monolith), not microservices
-
-Six people, one graduation deadline. Microservices would add deployment,
-networking and debugging cost with no benefit at this scale. Instead: **one
-FastAPI app with clear module boundaries** — each module owns its tables and
-exposes functions/endpoints to the others. If a module ever needs to split
-out later, the boundary is already there. The worker and sandbox are separate
-processes only because they must be: one is slow, the other is dangerous.
-
-## Sync vs async rules
-
-- **Sync (answer now):** login, pages, enrolment, quiz attempts, team
-  applications, navigation routes, Tutor answers. If the user is waiting and
-  the work is fast, it is sync.
-- **Async (background job):** material processing (extraction measured at
-  ~108s for 9 pages — far too slow to block an upload), OCR, embedding,
-  code execution, large data imports, and slow AI work: quiz generation
-  (often 30–60s) and batch short-answer grading run as background jobs;
-  Global Tutor Deep Research is a background job or a streamed response.
-  The ERD has no status row for AI generation requests yet, so the chosen
-  approach — job rows with status/progress, added at the logical-model
-  stage — is recorded here as a design note, not silently assumed. The API creates a job row, returns immediately with a
-  status, and the worker updates the status as it goes. The UI polls or
-  refreshes to show progress.
-- Every async job is a database row with status and error fields (already in
-  the ERD: `processing_jobs`, `code_submissions`), so failures are visible
-  and retryable, never silent.
-
-## How data flows, module by module
-
-- **Identity:** global account → university membership → role. Every request
-  is checked: who are you, which university, what role, enrolled in this
-  course? A Global Tutor account alone opens no university data.
-- **Academic:** university → faculty → department → subject → course (one
-  offering per term), enrolments, topics, timetable, attendance.
-- **Materials:** upload → file storage + material version row → worker job →
-  chunks with page numbers + embeddings in pgvector → status ready. Only
-  published, ready, active-version materials are visible to AI.
-- **AI Tutor:** question → search the course's chunks → best chunks to the
-  LLM → answer with citations (document + page), or refusal/escalation when
-  evidence is weak, or a clearly labelled general/external source. Tutor is
-  disabled during an active quiz, in all scopes including Global.
-- **Quizzes:** AI drafts questions from materials → doctor reviews/approves →
-  quiz published (fixed list or random draw from approved bank) → attempt
-  with autosave → MCQ/True-False auto-graded, short answers AI-suggested and
-  doctor-confirmed.
-- **Coding:** submission saved as a `code_submissions` job → worker sends it
-  to the sandbox → sandbox runs sample/hidden tests and returns results to
-  the worker → worker writes pass/fail per test (hidden test contents never
-  shown) and the score into the attempt. The sandbox itself never touches
-  the database.
-- **Teams:** project opportunities → teams (max 6, positions optional) →
-  applications → leader accepts/declines. GPA is visible only with explicit
-  student consent and university authorisation; withdrawing consent erases it.
-- **Navigation:** buildings/floors/maps/locations form a graph; the backend
-  computes the shortest route (Dijkstra/A*) over published maps, including
-  stairs/elevator edges between floors. Routes are computed, not stored.
-- **Operations:** notifications (in-app + email), audit log for sensitive
-  actions, analytics from quiz/attendance/Tutor data, AI usage logging per
-  user/university, **data import** (CSV/XLSX with row validation and error
-  reporting; large files processed by the worker) and **reports/exports**
-  (PDF/XLSX/CSV).
-
-## AI / RAG design summary
-
-1. **Ingestion (worker):** extract text with page provenance (Docling-based
-   service — **proposed, measured in experiments**, not yet a team
-   decision), OCR for scanned PDFs, clean, split into chunks that keep
-   document + page + section, embed, index in pgvector. Each chunk records
-   its material version, processing job and embedding model, so citations
-   are exact and re-indexing is safe.
-2. **Retrieval:** vector search over the student's course chunks only,
-   filtered to published + ready + active version. Hybrid search and
-   reranking are added only if evaluation shows they help.
-3. **Answering:** LLM answers from retrieved chunks with citations; weak
-   evidence means refusal or escalation to the doctor in university scope,
-   and clearly labelled general/external sources where allowed. Refusals are
-   recorded (`answer_outcome`) so quality is measurable.
-4. **Evaluation:** a known-answer question set in Arabic and English,
-   checked on every change: retrieval hit rate, citation correctness,
-   source-labelling accuracy, refusal rate. Evaluation lives outside the
-   product database.
-
-## When the external AI fails
-
-Every AI call has a timeout and limited retries. If the provider is down or
-too slow, the user sees a clear "service unavailable, try again" message
-(BRD 6.4) — never a fabricated answer. Each attempt is logged in
-`ai_usage_logs` with its status (success / timeout / error), so failures are
-visible and measurable, and background AI jobs surface their error status in
-the UI instead of hanging.
-
-## Coding sandbox rules
-
-Student code is untrusted. The path is fixed: `code_submissions` job →
-worker → sandbox runner → worker writes the results. The sandbox has **no
-database access, no network, and no Docker socket** (a runner holding the
-Docker socket effectively has root on the host — that setup is forbidden).
-It runs with a restricted filesystem and per-problem time/CPU/memory
-limits, sample vs hidden tests separated. "Run samples" never counts as a
-graded submission. **Open decision, close before v0.7:** adopt an existing
-self-hosted engine (Judge0 or Piston) instead of building one — recommended,
-because building a safe sandbox is the riskiest piece for a student team.
-Sandbox isolation is verified by security tests in v1.0 — the design does
-not claim it, the tests must prove it.
-
-## Security and tenant isolation
-
-- Every university's data is separated by `university_id` tenant keys with
-  composite foreign keys and named enforcement mechanisms (see ERD README),
-  plus isolation tests per rule, run when each version's migration lands.
-  **Open decision, close before v0.2** (every query depends on it): tenant
-  enforcement = composite FKs + application-level filtering for the pilot,
-  row-level security later if needed.
-- **Open decision, close before v0.2:** auth/session handling — cookies vs
-  tokens, with refresh through `user_sessions`.
-- Roles: university admin, doctor, TA (instructor role with teaching role),
-  student, plus platform staff with time-boxed, approved, audited support
-  access only.
-- Secrets live in environment variables, never in Git. Passwords hashed,
-  tokens hashed and expiring, login lockout — all modelled in the ERD.
-- GPA/grades: consent-gated, erasable, audited, and gated on university
-  authorisation before v0.8 goes live.
-
-## Technology choices
-
-| Choice | Status | Why |
-|---|---|---|
-| Next.js + TypeScript | Decided (stack direction) | One web app, Arabic/English RTL, team familiarity |
-| FastAPI + Python | Decided | Same language as the AI/RAG work, fast to build APIs |
-| PostgreSQL + pgvector | Decided | One database for data and vectors; no separate vector DB to run |
-| Modular monolith | Proposed here | Right size for six people; boundaries allow later splits |
-| Background worker (DB-backed jobs) | Proposed here | Slow ingestion must not block requests; job rows give status/errors for free |
-| Docker + GitHub Actions | Decided (v0.1) | Same setup on every machine; tests on every push |
-| Embedding model | **Open — close before v0.4** | v0.4 builds the pgvector column, which has one fixed dimension; changing model later means re-indexing everything |
-| LLM / search providers | **Open — close before v0.5** | Cost, Arabic quality and licensing to compare |
-| Email service (SMTP vs provider) | **Open — close before v0.2** | Activation/password-reset emails and BRD 6.10 notifications |
-| Auth/session handling | **Open — close before v0.2** | Cookies vs tokens; refresh via `user_sessions` |
-| Tenant enforcement | **Open — close before v0.2** | Composite FKs + app-level filtering for pilot; RLS later |
-| Sandbox engine (Judge0/Piston vs build) | **Open — close before v0.7** | Adopting an existing engine is recommended; building one is the riskiest choice |
-| Docling extraction | Proposed (measured in experiments) | Worked on sample PDFs; team confirms during v0.4 |
-| File storage (local vs object storage) | **Open** | Local disk is fine for dev/demo; decide before production |
-| Attendance validation method | **Open** | BRD Wi-Fi approach stays primary until OD-01–OD-05 feasibility tests are done; rotating QR + doctor finalisation is the recommended fallback. If QR is chosen, the ERD needs a `qr` value in `validation_source` and a rotating secret per lecture — recorded here as a logical-stage impact; the ERD is not edited until the decision is made |
-| Hosting | **Open** | Demo environment first; production hosting decided later |
-
-## Versions map to components
-
-| Version | Components touched |
-|---|---|
-| v0.1 Foundation | Repo, Docker (web/api/worker/postgres/sandbox), CI, app shell |
-| v0.2 Identity | Identity module, roles, admin-provisioned accounts, email service |
-| v0.3 Academic | Academic module + admin pages |
-| v0.4 Materials | Materials module, file storage, worker ingestion (embedding model decided first) |
-| v0.5 AI Tutor | Tutor module, retrieval, external AI services, evaluation set |
-| v0.6 Question bank | Quiz module (generation, approval) |
-| v0.7 Assessment + coding | Quiz attempts/grading, coding module, sandbox (engine adopted, not built) |
-| v0.8 Team formation | Teams module, consent-gated profiles |
-| v0.9 Indoor navigation | Navigation module, map admin, route computation |
-| v1.0 Release | Integration, security review, load tests, deployment, docs, demo data |
-
-Tables are created by migration when their version starts — the design covers
-the whole project now, implementation stays phased.
-
-## Deliberately not designed yet
-
-API endpoint contracts (next step, per module), logical model/DDL (next
-step, from the ERD — including the AI-generation job status row and, if QR
-attendance is chosen, the `qr` validation source), exact providers, production
-hosting and scaling, native mobile apps, voice tutor, payments/billing,
-advanced learner profiling. Each has a named place to attach when its time
-comes; none blocks starting v0.1.
+## Security & deployment (graduation-appropriate)
+- Encryption at rest: managed volume/disk encryption on demo host; database and object-storage volumes encrypted; backups encrypted. Key management: host/provider-managed keys for MVP, no custom KMS.
+- Secrets: environment variables / Docker secrets, never in Git; AI/email keys server-side only.
+- TLS: HTTPS terminated at web/reverse proxy (demo link); internal container traffic on private Docker network.
+- Migrations: versioned Alembic migrations, applied on deploy, tested on a copy before defence; daily backup keep 7 with restore test.
+- Queue failure: jobs retry with backoff, dead-letter/failed state visible to admins, ingestion idempotent by content hash; failed AI job never blocks manual flows.
+- Monitoring/observability: structured logs, health endpoints, error tracking, basic metrics (requests, job failures, AI latency/cost); alert on repeated failures. No enterprise SIEM for MVP.
