@@ -1,6 +1,6 @@
 # Database Design — Entity Relationship Diagram
 
-`EduPilot_AI_ERD.drawio` documents 84 entities across eight pages. `erd_table_list.csv` is the companion specification: primary keys, foreign keys, uniqueness and business rules per entity. PNG exports (`erd-page-1.png` to `erd-page-8.png`) are rendered from the same source.
+`EduPilot_AI_ERD.drawio` documents 86 entities across eight pages. `erd_table_list.csv` is the companion specification: primary keys, foreign keys, uniqueness and business rules per entity. PNG exports (`erd-page-1.png` to `erd-page-8.png`) are rendered from the same source.
 
 ## Notation
 
