@@ -3,9 +3,9 @@
   <diagram id="erd-page-1" name="1. Identity &amp; Global Tutor">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2270" pageHeight="1244" math="0" shadow="0" background="#FFFFFF">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.7&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 1 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.8&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 1 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="26" width="2170" height="26" />
         </mxCell>
         <mxCell id="102" value="&lt;b&gt;Identity &amp;amp; Global Tutor&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" parent="1" vertex="1">
@@ -280,7 +280,7 @@
         <mxCell id="188" value="&lt;b&gt;External references&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;— none; every FK target is on this page.&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="1174" width="2170" height="24" />
         </mxCell>
-        <mxCell id="189" value="EduPilot AI · ERD v0.7 · 12 entities on this page · 84 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
+        <mxCell id="189" value="EduPilot AI · ERD v0.8 · 12 entities on this page · 86 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="1206" width="2170" height="20" />
         </mxCell>
       </root>
@@ -289,9 +289,9 @@
   <diagram id="erd-page-2" name="2. Tenancy &amp; Academic Structure">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2270" pageHeight="1576.0" math="0" shadow="0" background="#FFFFFF">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.7&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 2 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.8&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 2 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="26" width="2170" height="26" />
         </mxCell>
         <mxCell id="102" value="&lt;b&gt;Tenancy &amp;amp; Academic Structure&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" parent="1" vertex="1">
@@ -445,7 +445,7 @@
           <mxGeometry as="geometry" x="0" y="165.0" width="410" height="25" />
         </mxCell>
         <mxCell id="152" value="MembershipDepartmentHistory&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[U]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="1010" y="772" width="410" height="265.0" />
+          <mxGeometry as="geometry" x="1010" y="772" width="410" height="290.0" />
         </mxCell>
         <mxCell id="153" value="&lt;b&gt;&lt;font color=&quot;#8A5A00&quot;&gt;PK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;b&gt;id&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="152" vertex="1">
           <mxGeometry as="geometry" x="0" y="40" width="410" height="25" />
@@ -496,7 +496,7 @@
           <mxGeometry as="geometry" x="0" y="215.0" width="410" height="25" />
         </mxCell>
         <mxCell id="169" value="SharedOffering&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[U]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="210" y="1108" width="410" height="265.0" />
+          <mxGeometry as="geometry" x="210" y="1108" width="410" height="290.0" />
         </mxCell>
         <mxCell id="170" value="&lt;b&gt;&lt;font color=&quot;#8A5A00&quot;&gt;PK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;b&gt;id&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="169" vertex="1">
           <mxGeometry as="geometry" x="0" y="40" width="410" height="25" />
@@ -616,7 +616,7 @@
         <mxCell id="203" value="&lt;b&gt;ImportJob&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;(p.8)&lt;/font&gt;" style="rounded=1;arcSize=18;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#F2F5F9;strokeColor=#8AA3BA;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="389.6" y="1560.0" width="149.2" height="34" />
         </mxCell>
-        <mxCell id="204" value="EduPilot AI · ERD v0.7 · 11 entities on this page · 84 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
+        <mxCell id="204" value="EduPilot AI · ERD v0.8 · 11 entities on this page · 86 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="1614.0" width="2170" height="20" />
         </mxCell>
       <mxCell id="fix_RoleAssignment  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="138" vertex="1">
@@ -628,16 +628,22 @@
         <mxCell id="fix_MembershipDepartmentHistory  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="152" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
         </mxCell>
+        <mxCell id="152_v08_9" value="composite FK (study_year_record_id, membership_id, university_id)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="152" vertex="1">
+          <mxGeometry as="geometry" x="0" y="90.0" width="410" height="25" />
+        </mxCell>
         <mxCell id="fix_StudyYearRecord  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="161" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
         </mxCell>
         <mxCell id="fix_SharedOffering  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="169" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
         </mxCell>
+        <mxCell id="169_v08_9" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;responsible_assignment_id → InstructorAssignment" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="169" vertex="1">
+          <mxGeometry as="geometry" x="0" y="90.0" width="410" height="25" />
+        </mxCell>
         <mxCell id="fix_CourseOffering  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="178" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
         </mxCell>
-        <mxCell id="fix2_note_1" value="Integrity: SharedOffering offering.course = course; second_department ≠ home department, kind=department; Department parent must be faculty, ≠ self, same university; Course.department kind=department. One connector per entity pair — FK rows govern optionality; university_id connectors suppressed except principal links." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1450" width="2170" height="58" as="geometry" /></mxCell><mxCell id="fix2_dept_parent" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK?&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;parent_department_id → Department" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="105"><mxGeometry x="0" y="165" width="410" height="25" as="geometry" /></mxCell><mxCell id="audit_dept_self" value="parent of" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A6B8A;strokeWidth=1.7;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startSize=26;endSize=26;startFill=0;endFill=0;exitX=0.0000;exitY=0.4667;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.4053;entryDx=0;entryDy=0;;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="105" target="105">
+        <mxCell id="fix2_note_1" value="Integrity: SharedOffering offering.course = course; second_department ≠ home department, kind=department; Department parent must be faculty, ≠ self, same university; Course.department kind=department. One connector per entity pair — FK rows govern optionality; university_id connectors suppressed except principal links. SharedOffering.responsible_assignment_id composite FK to the one open responsible InstructorAssignment (partial UQ per offering); no second instructor for a shared offering." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1450" width="2170" height="58" as="geometry" /></mxCell><mxCell id="fix2_dept_parent" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK?&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;parent_department_id → Department" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="105"><mxGeometry x="0" y="165" width="410" height="25" as="geometry" /></mxCell><mxCell id="audit_dept_self" value="parent of" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A6B8A;strokeWidth=1.7;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startSize=26;endSize=26;startFill=0;endFill=0;exitX=0.0000;exitY=0.4667;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.4053;entryDx=0;entryDy=0;;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="105" target="105">
           <mxGeometry x="0" y="0" width="0" height="0" relative="1" as="geometry">
             <Array as="points"><mxPoint x="120" y="190" /><mxPoint x="120" y="300" /></Array></mxGeometry>
         </mxCell>
@@ -647,9 +653,9 @@
   <diagram id="erd-page-3" name="3. Enrollment, Limits &amp; Delegation">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2270" pageHeight="1143" math="0" shadow="0" background="#FFFFFF">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.7&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 3 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.8&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 3 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="26" width="2170" height="26" />
         </mxCell>
         <mxCell id="102" value="&lt;b&gt;Enrollment, Limits &amp;amp; Delegation&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" parent="1" vertex="1">
@@ -676,7 +682,7 @@
         <mxCell id="109" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;academic_period_id → AcademicPeriod" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="105" vertex="1">
           <mxGeometry as="geometry" x="0" y="115" width="410" height="25" />
         </mxCell>
-        <mxCell id="110" value="&lt;b&gt;&lt;font color=&quot;#5B4A8A&quot;&gt;UQ&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;scope+department+period+version" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="105" vertex="1">
+        <mxCell id="110" value="&lt;b&gt;&lt;font color=&quot;#5B4A8A&quot;&gt;UQ&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;scope+department+period+version NULLS NOT DISTINCT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="105" vertex="1">
           <mxGeometry as="geometry" x="0" y="140" width="410" height="25" />
         </mxCell>
         <mxCell id="111" value="&lt;font color=&quot;#33475E&quot;&gt;scope: University/Department; version; state: Active/Superseded&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="105" vertex="1">
@@ -710,7 +716,7 @@
           <mxGeometry as="geometry" x="0" y="215.0" width="410" height="25" />
         </mxCell>
         <mxCell id="121" value="InstructorAssignment&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[U]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="1810" y="150" width="410" height="190.0" />
+          <mxGeometry as="geometry" x="1810" y="150" width="410" height="215.0" />
         </mxCell>
         <mxCell id="122" value="&lt;b&gt;&lt;font color=&quot;#8A5A00&quot;&gt;PK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;b&gt;id&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="121" vertex="1">
           <mxGeometry as="geometry" x="0" y="40" width="410" height="25" />
@@ -860,7 +866,7 @@
         <mxCell id="169" value="&lt;b&gt;University&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;(p.2)&lt;/font&gt;" style="rounded=1;arcSize=18;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#F2F5F9;strokeColor=#8AA3BA;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="1136.8" y="1123.0" width="156.4" height="34" />
         </mxCell>
-        <mxCell id="170" value="EduPilot AI · ERD v0.7 · 7 entities on this page · 84 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
+        <mxCell id="170" value="EduPilot AI · ERD v0.8 · 7 entities on this page · 86 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="1177.0" width="2170" height="20" />
         </mxCell>
       <mxCell id="fix_Enrollment  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="113" vertex="1">
@@ -868,6 +874,9 @@
         </mxCell>
         <mxCell id="fix_InstructorAssignment  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="121" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
+        </mxCell>
+        <mxCell id="121_v08_6" value="is_responsible; UQ one open responsible / offering" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="121" vertex="1">
+          <mxGeometry as="geometry" x="0" y="90.0" width="410" height="25" />
         </mxCell>
         <mxCell id="fix_EnrollmentViolationFlag  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="127" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
@@ -878,15 +887,15 @@
         <mxCell id="fix_Delegation  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="143" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
         </mxCell>
-        <mxCell id="audit_note_3" value="Integrity: policy scope University⇒department NULL, Department⇒present; Enrollment needs Student role + department match or shared offering; Delegation catalogue excludes approve/publish/finalize/release/attendance (PO-10)." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1007.0" width="2170" height="64" as="geometry" /></mxCell></root>
+        <mxCell id="audit_note_3" value="Integrity: policy scope University⇒department NULL, Department⇒present; Enrollment needs Student role + department match or shared offering; Delegation catalogue excludes approve/publish/finalize/release/attendance (PO-10). Concurrency: enrollment-limit check under per-student+period advisory lock / serializable txn (same in import); policy UQ NULLS NOT DISTINCT." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1007.0" width="2170" height="64" as="geometry" /></mxCell></root>
     </mxGraphModel>
   </diagram>
   <diagram id="erd-page-4" name="4. Materials, RAG &amp; Course Tutor">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2330" pageHeight="1490" math="0" shadow="0" background="#FFFFFF">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.7&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 4 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.8&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 4 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="26" width="2230" height="26" />
         </mxCell>
         <mxCell id="102" value="&lt;b&gt;Materials, RAG &amp;amp; Course Tutor&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" parent="1" vertex="1">
@@ -1178,7 +1187,7 @@
         <mxCell id="198" value="&lt;b&gt;QuestionVersion&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;(p.5)&lt;/font&gt;" style="rounded=1;arcSize=18;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#F2F5F9;strokeColor=#8AA3BA;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="1079.2" y="1359.0" width="192.4" height="34" />
         </mxCell>
-        <mxCell id="199" value="EduPilot AI · ERD v0.7 · 12 entities on this page · 84 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
+        <mxCell id="199" value="EduPilot AI · ERD v0.8 · 12 entities on this page · 86 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="1413.0" width="2170" height="20" />
         </mxCell>
       <mxCell id="fix_MaterialFolder  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="105" vertex="1">
@@ -1251,9 +1260,9 @@
   <diagram id="erd-page-5" name="5. Questions &amp; Quizzes">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2330" pageHeight="1862.0" math="0" shadow="0" background="#FFFFFF">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.7&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 5 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.8&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 5 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="26" width="2230" height="26" />
         </mxCell>
         <mxCell id="102" value="&lt;b&gt;Questions &amp;amp; Quizzes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" parent="1" vertex="1">
@@ -1622,7 +1631,7 @@
         <mxCell id="218" value="&lt;b&gt;Topic&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;(p.4)&lt;/font&gt;" style="rounded=1;arcSize=18;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#F2F5F9;strokeColor=#8AA3BA;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="1115.2" y="1770.0" width="120.4" height="34" />
         </mxCell>
-        <mxCell id="219" value="EduPilot AI · ERD v0.7 · 13 entities on this page · 84 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
+        <mxCell id="219" value="EduPilot AI · ERD v0.8 · 13 entities on this page · 86 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="1824.0" width="2170" height="20" />
         </mxCell>
       <mxCell id="fix_Question  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="105" vertex="1">
@@ -1664,7 +1673,7 @@
         <mxCell id="fix_AttemptReview  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="190" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
         </mxCell>
-        <mxCell id="fix2_note_4" value="Composite constraints: Question.topic.course = Question.course; snapshot question course = quiz offering course; selection-rule topic course = quiz course; attempt quiz_version.quiz = quiz and enrollment offering = quiz offering; AttemptQuestion snapshot.quiz_version = attempt.quiz_version (composite FKs); grant enrollment/quiz match used-by attempt; auto-release only if fully objective (PO-07); Suspended counts provisionally, no score (OM-38)." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1660" width="2170" height="58" as="geometry" /></mxCell><mxCell id="audit_aq_quizver" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;quiz_version_id → QuizVersion (composite)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="152" vertex="1">
+        <mxCell id="fix2_note_4" value="Composite constraints: Question.topic.course = Question.course; snapshot question course = quiz offering course; selection-rule topic course = quiz course; attempt quiz_version.quiz = quiz and enrollment offering = quiz offering; AttemptQuestion snapshot.quiz_version = attempt.quiz_version (composite FKs); grant enrollment/quiz match used-by attempt; auto-release only if fully objective (PO-07); Suspended counts provisionally, no score (OM-38). QuestionVersion.source_material_version same Course as Question (composite FK chain via MaterialVersion, trigger-checked)." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1660" width="2170" height="58" as="geometry" /></mxCell><mxCell id="audit_aq_quizver" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;quiz_version_id → QuizVersion (composite)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="152" vertex="1">
           <mxGeometry as="geometry" x="0" y="215.0" width="410" height="25" />
         </mxCell>
         <mxCell id="audit_qv_showadd" value="&lt;font color=&quot;#33475E&quot;&gt;show_grade; add_to_gradebook; result_visibility&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="131" vertex="1">
@@ -1676,9 +1685,9 @@
   <diagram id="erd-page-6" name="6. Gradebook &amp; Grading">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2380" pageHeight="1404" math="0" shadow="0" background="#FFFFFF">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.7&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 6 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.8&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 6 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="26" width="2280" height="26" />
         </mxCell>
         <mxCell id="102" value="&lt;b&gt;Gradebook &amp;amp; Grading&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" parent="1" vertex="1">
@@ -1940,7 +1949,7 @@
         <mxCell id="195" value="&lt;b&gt;QuizAttempt&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;(p.5)&lt;/font&gt;" style="rounded=1;arcSize=18;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#F2F5F9;strokeColor=#8AA3BA;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="1431.2" y="1384.0" width="163.6" height="34" />
         </mxCell>
-        <mxCell id="196" value="EduPilot AI · ERD v0.7 · 10 entities on this page · 84 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
+        <mxCell id="196" value="EduPilot AI · ERD v0.8 · 10 entities on this page · 86 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="1438.0" width="2280" height="20" />
         </mxCell>
       <mxCell id="fix_GradingScheme  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="119" vertex="1">
@@ -2006,18 +2015,18 @@
         <mxCell id="fix3_GradingSchemeItem_5" value="component_title; weight" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="126" vertex="1">
           <mxGeometry as="geometry" x="0" y="165" width="410" height="25" />
         </mxCell>
-        <mxCell id="fix3_GradingSchemeItem_6" value="CHECK: category weights total 50" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="126" vertex="1">
+        <mxCell id="fix3_GradingSchemeItem_6" value="category weights total 50 — deferred trigger at activation" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="126" vertex="1">
           <mxGeometry as="geometry" x="0" y="190" width="410" height="25" />
         </mxCell>
-        <mxCell id="fix_assessment_scheme_item_edge" value="defines" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A6B8A;strokeWidth=1.7;startArrow=ERone;endArrow=ERzeroToMany;startSize=26;endSize=26;startFill=0;endFill=0;exitX=1.0000;exitY=0.2419;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5333;entryDx=0;entryDy=0;;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="126" target="112" edge="1"><mxGeometry relative="1" as="geometry" x="0" y="0" width="0" height="0"><Array as="points"><mxPoint x="660" y="488" /><mxPoint x="660" y="278" /></Array><mxPoint x="0" y="-16" as="offset" /></mxGeometry></mxCell><mxCell id="audit_note_6" value="Composite constraints: entry enrollment offering = assessment offering; assessment scheme-item scheme offering = assessment offering, quiz offering likewise; entry.grading_scheme = assessment scheme (single source, NOT NULL); contribution attempt enrollment/quiz match entry; issue report membership = entry membership, entry Released; course-grade scheme offering = enrollment offering. Fixed 50/50 (OM-43)." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1268.0" width="2170" height="64" as="geometry" /></mxCell></root>
+        <mxCell id="fix_assessment_scheme_item_edge" value="defines" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A6B8A;strokeWidth=1.7;startArrow=ERone;endArrow=ERzeroToMany;startSize=26;endSize=26;startFill=0;endFill=0;exitX=1.0000;exitY=0.2419;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5333;entryDx=0;entryDy=0;;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="126" target="112" edge="1"><mxGeometry relative="1" as="geometry" x="0" y="0" width="0" height="0"><Array as="points"><mxPoint x="660" y="488" /><mxPoint x="660" y="278" /></Array><mxPoint x="0" y="-16" as="offset" /></mxGeometry></mxCell><mxCell id="audit_note_6" value="Composite constraints: entry enrollment offering = assessment offering; assessment scheme-item scheme offering = assessment offering, quiz offering likewise; entry.grading_scheme = assessment scheme (single source, NOT NULL); contribution attempt enrollment/quiz match entry; issue report membership = entry membership, entry Released; course-grade scheme offering = enrollment offering. Fixed 50/50 (OM-43). 50/50 category totals: deferred constraint trigger / activation txn, not row CHECK." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1268.0" width="2170" height="64" as="geometry" /></mxCell></root>
     </mxGraphModel>
   </diagram>
   <diagram id="erd-page-7" name="7. Attendance &amp; Timetable">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2380" pageHeight="1526.0" math="0" shadow="0" background="#FFFFFF">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.7&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 7 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.8&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 7 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="26" width="2280" height="26" />
         </mxCell>
         <mxCell id="102" value="&lt;b&gt;Attendance &amp;amp; Timetable&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" parent="1" vertex="1">
@@ -2284,7 +2293,7 @@
         <mxCell id="186" value="&lt;b&gt;Enrollment&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;(p.3)&lt;/font&gt;" style="rounded=1;arcSize=18;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#F2F5F9;strokeColor=#8AA3BA;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="763.2" y="1434.0" width="156.4" height="34" />
         </mxCell>
-        <mxCell id="187" value="EduPilot AI · ERD v0.7 · 10 entities on this page · 84 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
+        <mxCell id="187" value="EduPilot AI · ERD v0.8 · 10 entities on this page · 86 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="1488.0" width="2280" height="20" />
         </mxCell>
       <mxCell id="fix_Lecture  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="111" vertex="1">
@@ -2317,9 +2326,9 @@
   <diagram id="erd-page-8" name="8. Operations, Audit &amp; Retention">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2270" pageHeight="1165.0" math="0" shadow="0" background="#FFFFFF">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.7&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 8 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="101" value="&lt;b&gt;EduPilot AI — ERD v0.8&lt;/b&gt;&lt;font color=&quot;#5A7186&quot;&gt; &amp;nbsp;·&amp;nbsp; Page 8 of 8&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="26" width="2170" height="26" />
         </mxCell>
         <mxCell id="102" value="&lt;b&gt;Operations, Audit &amp;amp; Retention&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" parent="1" vertex="1">
@@ -2350,7 +2359,7 @@
           <mxGeometry as="geometry" x="0" y="140" width="410" height="25" />
         </mxCell>
         <mxCell id="111" value="ImportJob&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[U]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="1010" y="150" width="410" height="165" />
+          <mxGeometry as="geometry" x="1010" y="150" width="410" height="215.0" />
         </mxCell>
         <mxCell id="112" value="&lt;b&gt;&lt;font color=&quot;#8A5A00&quot;&gt;PK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;b&gt;id&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="111" vertex="1">
           <mxGeometry as="geometry" x="0" y="40" width="410" height="25" />
@@ -2366,6 +2375,12 @@
         </mxCell>
         <mxCell id="116" value="&lt;font color=&quot;#33475E&quot;&gt;state; summary&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="111" vertex="1">
           <mxGeometry as="geometry" x="0" y="140" width="410" height="25" />
+        </mxCell>
+        <mxCell id="111_v08_5" value="file_fingerprint (SHA-256); idempotency_key" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="111" vertex="1">
+          <mxGeometry as="geometry" x="0" y="165.0" width="410" height="25" />
+        </mxCell>
+        <mxCell id="111_v08_6" value="UQ university+type+fingerprint (safe re-import)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="111" vertex="1">
+          <mxGeometry as="geometry" x="0" y="190.0" width="410" height="25" />
         </mxCell>
         <mxCell id="117" value="RetentionRule&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[U]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="1810" y="150" width="410" height="190" />
@@ -2514,7 +2529,7 @@
             <mxPoint x="44" y="0" as="offset" /></mxGeometry>
         </mxCell>
         <mxCell id="165" value="&lt;b&gt;External references&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;— FK target lives on the page shown; FK rows above name the exact field.&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#16365C;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="50" y="1035.0" width="2170" height="24" />
+          <mxGeometry as="geometry" x="50" y="1335.0" width="2170" height="24" />
         </mxCell>
         <mxCell id="166" value="&lt;b&gt;UserAccount&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;(p.1)&lt;/font&gt;" style="rounded=1;arcSize=18;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#F2F5F9;strokeColor=#8AA3BA;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="210.0" y="1073.0" width="163.6" height="34" />
@@ -2522,8 +2537,8 @@
         <mxCell id="167" value="&lt;b&gt;University&lt;/b&gt; &lt;font color=&quot;#5A7186&quot;&gt;(p.2)&lt;/font&gt;" style="rounded=1;arcSize=18;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#F2F5F9;strokeColor=#8AA3BA;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontColor=#16365C;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="389.6" y="1073.0" width="156.4" height="34" />
         </mxCell>
-        <mxCell id="168" value="EduPilot AI · ERD v0.7 · 9 entities on this page · 84 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="50" y="1127.0" width="2170" height="20" />
+        <mxCell id="168" value="EduPilot AI · ERD v0.8 · 11 entities on this page · 86 entities total · source: erd_table_list.csv" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#71869B;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="50" y="1427.0" width="2170" height="20" />
         </mxCell>
       <mxCell id="fix_ImportRowError  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="131" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
@@ -2531,7 +2546,57 @@
         <mxCell id="fix_RetentionRun  &amp;nbsp;_0" value="FK  &amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#EDF2F8;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="137" vertex="1">
           <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
         </mxCell>
-        <mxCell id="fix2_note_7" value="Integrity: no retention rule = no deletion (PO-18); legal holds override retention (PO-27); critical notifications cannot be disabled (PO-31); NotificationPreference unique via partial indexes / NULLS NOT DISTINCT." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="963" width="2170" height="58" as="geometry" /></mxCell></root>
+        <mxCell id="fix2_note_7" value="Integrity: no retention rule = no deletion (PO-18); legal holds override retention (PO-27); critical notifications cannot be disabled (PO-31); NotificationPreference unique via partial indexes / NULLS NOT DISTINCT. LegalHoldTarget names held records; retention excludes targeted records and all records of a held person." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=13;fontColor=#16365C;fillColor=#FFF7E0;strokeColor=#C9A227;strokeWidth=1.2;" vertex="1" parent="1"><mxGeometry x="50" y="1263.0" width="2170" height="58" as="geometry" /></mxCell><mxCell id="v08_LegalHoldTarget" value="LegalHoldTarget&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[U]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="210" y="1008" width="410" height="190" />
+        </mxCell>
+        <mxCell id="v08_LegalHoldTarget_r0" value="&lt;b&gt;&lt;font color=&quot;#B7791F&quot;&gt;PK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;id" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_LegalHoldTarget" vertex="1">
+          <mxGeometry as="geometry" x="0" y="40" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_LegalHoldTarget_r1" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;university_id → University" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_LegalHoldTarget" vertex="1">
+          <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_LegalHoldTarget_r2" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;legal_hold_id → LegalHold" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_LegalHoldTarget" vertex="1">
+          <mxGeometry as="geometry" x="0" y="90" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_LegalHoldTarget_r3" value="target_type; target_id (held record)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_LegalHoldTarget" vertex="1">
+          <mxGeometry as="geometry" x="0" y="115" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_LegalHoldTarget_r4" value="UQ hold+target_type+target_id" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_LegalHoldTarget" vertex="1">
+          <mxGeometry as="geometry" x="0" y="140" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_LegalHoldTarget_r5" value="person on LegalHold XOR target rows" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_LegalHoldTarget" vertex="1">
+          <mxGeometry as="geometry" x="0" y="165" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_NotificationDelivery" value="NotificationDelivery&lt;font color=&quot;#9FC3E5&quot;&gt; &amp;nbsp;[B]&lt;/font&gt;" style="swimlane;html=1;fontSize=16;fontStyle=1;fontColor=#FFFFFF;fillColor=#16365C;strokeColor=#16365C;strokeWidth=1.6;startSize=48;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1010" y="1008" width="410" height="190" />
+        </mxCell>
+        <mxCell id="v08_NotificationDelivery_r0" value="&lt;b&gt;&lt;font color=&quot;#B7791F&quot;&gt;PK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;id" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_NotificationDelivery" vertex="1">
+          <mxGeometry as="geometry" x="0" y="40" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_NotificationDelivery_r1" value="&lt;b&gt;&lt;font color=&quot;#1D5FA8&quot;&gt;FK&lt;/font&gt;&lt;/b&gt;&amp;nbsp;&amp;nbsp;notification_id → Notification" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_NotificationDelivery" vertex="1">
+          <mxGeometry as="geometry" x="0" y="65" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_NotificationDelivery_r2" value="channel; provider_message_id" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_NotificationDelivery" vertex="1">
+          <mxGeometry as="geometry" x="0" y="90" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_NotificationDelivery_r3" value="attempt_count (max 3); next_retry_at" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_NotificationDelivery" vertex="1">
+          <mxGeometry as="geometry" x="0" y="115" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_NotificationDelivery_r4" value="last_error; delivery_state; idempotency_key" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_NotificationDelivery" vertex="1">
+          <mxGeometry as="geometry" x="0" y="140" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_NotificationDelivery_r5" value="invalid address: no retry; in-app stays" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=12.5;fontColor=#1E3448;fillColor=#FFF4D6;strokeColor=#C9D6E4;strokeWidth=0.7;overflow=hidden;whiteSpace=nowrap;" parent="v08_NotificationDelivery" vertex="1">
+          <mxGeometry as="geometry" x="0" y="165" width="410" height="25" />
+        </mxCell>
+        <mxCell id="v08_edge_v08_LegalHoldTarget" value="targets" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A6B8A;strokeWidth=1.7;startArrow=ERone;endArrow=ERzeroToMany;startSize=26;endSize=26;startFill=0;endFill=0;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="142" target="v08_LegalHoldTarget">
+          <mxGeometry x="0" y="0" width="0" height="0" relative="1" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="v08_edge_v08_NotificationDelivery" value="delivered via" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A6B8A;strokeWidth=1.7;startArrow=ERone;endArrow=ERzeroToMany;startSize=26;endSize=26;startFill=0;endFill=0;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" parent="1" edge="1" source="105" target="v08_NotificationDelivery">
+          <mxGeometry x="0" y="0" width="0" height="0" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="150" y="232" /><mxPoint x="150" y="975" /><mxPoint x="1215" y="975" /></Array></mxGeometry>
+        </mxCell>
+        </root>
     </mxGraphModel>
   </diagram>
 </mxfile>
